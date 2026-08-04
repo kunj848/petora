@@ -1,0 +1,103 @@
+<mxfile host="draw.io" modified="2026-03-26" agent="5.0">
+  <diagram name="Shelter DFD Level 1" id="shelter-dfd">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="DFD LEVEL 1: SHELTER OPERATIONS &amp; MANAGEMENT" style="text;html=1;fontSize=16;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="20" width="900" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="header1" value="SHELTER DASHBOARD - Main Menu" style="text;html=1;fontSize=13;fontStyle=1;fillColor=#FF9800;align=center;fontColor=#fff;" vertex="1" parent="1">
+          <mxGeometry x="150" y="80" width="900" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="Shelter Admin Logs In" style="ellipse;fillColor=#4CAF50;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="140" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="menu" value="Menu Options:&#10;1. Manage Pets&#10;2. Review Requests&#10;3. Medical Records&#10;4. View Statistics" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="240" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s1" target="menu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="header2" value="PROCESS 1: MANAGE PETS" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#FF9800;align=center;fontColor=#fff;" vertex="1" parent="1">
+          <mxGeometry x="150" y="380" width="900" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-option" value="Shelter Selects:&#10;Add Pet | Edit Pet | Delete Pet" style="rounded=1;fillColor=#FF9800;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="430" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-add" value="Add New Pet Form:&#10;• Name, Breed, Age&#10;• Size, Color, Gender&#10;• Medical Status&#10;• Upload Image" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="540" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-edit" value="Edit Pet Form:&#10;• Select Pet&#10;• Modify Details&#10;• Update Medical Info&#10;• Change Images" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="540" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-delete" value="Delete/Archive Pet:&#10;• Confirm Action&#10;• Update Status&#10;• Archive Records&#10;• Keep History" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="540" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1-option" target="p1-add">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1-option" target="p1-edit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1-option" target="p1-delete">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-save" value="Save to Firestore:&#10;/pets/{petId}" style="rounded=1;fillColor=#9C27B0;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="680" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1-add" target="p1-save">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1-edit" target="p1-save">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1-delete" target="p1-save">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="header3" value="PROCESS 2: REVIEW ADOPTION REQUESTS" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#FF9800;align=center;fontColor=#fff;" vertex="1" parent="1">
+          <mxGeometry x="150" y="780" width="900" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2-start" value="View Pending Requests&#10;(Status = PENDING)" style="rounded=1;fillColor=#FF9800;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="830" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2-review" value="Review Details:&#10;• Adopter Info&#10;• Pet Medical History&#10;• Previous Adoptions" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="930" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p2-start" target="p2-review">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2-decision" value="APPROVE or REJECT?" style="rhombus;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="425" y="1070" width="350" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p2-review" target="p2-decision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2-approve" value="(APPROVE)&#10;• Status = APPROVED&#10;• Pet.Status = ADOPTED&#10;• Set Adoption Date" style="fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1210" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2-reject" value="(REJECT)&#10;• Status = REJECTED&#10;• Pet.Status = AVAILABLE&#10;• Add Feedback" style="fillColor=#F44336;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="1210" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a10" value="APPROVE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="p2-decision" target="p2-approve">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a11" value="REJECT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="p2-decision" target="p2-reject">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2-notify" value="Trigger FCM Notification&#10;to Adopter with Decision" style="rounded=1;fillColor=#9C27B0;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1350" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="a12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p2-approve" target="p2-notify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p2-reject" target="p2-notify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="summary" value="SHELTER OPERATIONS SUMMARY:&#10;✓ Add/Edit/Delete Pets  ✓ Review Adoption Requests  ✓ Approve/Reject with Notifications  ✓ Track Medical Records  ✓ View Statistics" style="text;html=1;fontSize=10;fontStyle=1;fillColor=#E8F5E9;align=center;border=1;borderColor=#4CAF50;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1480" width="1000" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

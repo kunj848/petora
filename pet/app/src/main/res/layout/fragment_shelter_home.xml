@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 1. Welcome Header Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/splash_bg"
+                android:padding="24dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_toStartOf="@id/shelterLottieHeader"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/shelterWelcomeText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:text="Welcome, Shelter"
+                        android:textColor="@color/white"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Dashboard Overview"
+                        android:textColor="#F0F0F0"
+                        android:textSize="14sp"
+                        android:alpha="0.8"/>
+                </LinearLayout>
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/shelterLottieHeader"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/add_pet_animation" />
+            </RelativeLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 2. Filter Chips Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/premium_border_light"
+            app:cardBackgroundColor="@color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Filter Title -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Filter Pets"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/premium_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Chips Group -->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/filterChipGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:singleSelection="false"
+                    app:chipSpacing="8dp">
+
+                    <!-- All Pets Chip -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="All"
+                        android:checked="true"
+                        app:chipBackgroundColor="@color/premium_primary"
+                        app:chipStrokeColor="@color/premium_primary"
+                        app:chipStrokeWidth="1dp"
+                        app:textStartPadding="12dp"
+                        app:textEndPadding="12dp" />
+
+                    <!-- Dogs Chip -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDogs"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Dogs"
+                        app:chipBackgroundColor="@android:color/transparent"
+                        app:chipStrokeColor="@color/premium_border_light"
+                        app:chipStrokeWidth="1dp"
+                        app:textStartPadding="12dp"
+                        app:textEndPadding="12dp" />
+
+                    <!-- Cats Chip -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipCats"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cats"
+                        app:chipBackgroundColor="@android:color/transparent"
+                        app:chipStrokeColor="@color/premium_border_light"
+                        app:chipStrokeWidth="1dp"
+                        app:textStartPadding="12dp"
+                        app:textEndPadding="12dp" />
+
+                    <!-- Birds Chip -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipBirds"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Birds"
+                        app:chipBackgroundColor="@android:color/transparent"
+                        app:chipStrokeColor="@color/premium_border_light"
+                        app:chipStrokeWidth="1dp"
+                        app:textStartPadding="12dp"
+                        app:textEndPadding="12dp" />
+
+                    <!-- Others Chip -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipOthers"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Others"
+                        app:chipBackgroundColor="@android:color/transparent"
+                        app:chipStrokeColor="@color/premium_border_light"
+                        app:chipStrokeWidth="1dp"
+                        app:textStartPadding="12dp"
+                        app:textEndPadding="12dp" />
+                </com.google.android.material.chip.ChipGroup>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 3. Pets List Section -->
+        <TextView
+            android:id="@+id/tvSectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="sans-serif-black"
+            android:text="My Pets"
+            android:textColor="#212121"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/shelterRecentRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layoutAnimation="@anim/layout_animation_fall_down"
+            tools:listitem="@layout/item_pet_card" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

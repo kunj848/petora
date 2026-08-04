@@ -1,0 +1,43 @@
+classDiagram
+    class Users {
+        <<Collection>>
+        +uid: String
+        +email: String
+        +role: String
+        +profileUrl: String
+    }
+    class Shelters {
+        <<Collection>>
+        +shelterId: String
+        +name: String
+        +location: String
+        +contactNumber: String
+        +isApproved: Boolean
+    }
+    class Pets {
+        <<Collection>>
+        +petId: String
+        +shelterId: String
+        +name: String
+        +breed: String
+        +imageUrl: String
+        +status: String
+    }
+    class AdoptionRequests {
+        <<Collection>>
+        +requestId: String
+        +userId: String
+        +petId: String
+        +shelterId: String
+        +status: String
+    }
+    class NutritionDb {
+        <<Collection>>
+        +breed: String
+        +dietaryPlan: String
+        +warnings: String
+    }
+
+    Users "1" --> "*" AdoptionRequests : Submits
+    Shelters "1" --> "*" Pets : Manages
+    Pets "1" --> "*" AdoptionRequests : Belongs to

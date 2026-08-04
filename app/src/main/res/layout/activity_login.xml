@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/premium_bg_light"
+    tools:context=".LoginActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Lottie Animation -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/loginLottie"
+                android:layout_width="280dp"
+                android:layout_height="280dp"
+                app:lottie_rawRes="@raw/add_pet_animation"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="20dp"/>
+
+            <!-- Login Card - Premium Design -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/loginCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/spacing_lg"
+                android:layout_marginBottom="@dimen/spacing_3xl"
+                app:cardCornerRadius="@dimen/radius_xxl"
+                app:cardElevation="@dimen/elevation_lg"
+                app:strokeWidth="@dimen/stroke_light"
+                app:strokeColor="@color/premium_glass_border"
+                app:cardBackgroundColor="@color/premium_surface_light"
+                app:layout_constraintTop_toBottomOf="@id/loginLottie"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginTop="-20dp"
+                android:stateListAnimator="@animator/card_elevation_premium">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="32dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/welcome_back"
+                        style="@style/TextHeadlineLarge"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginBottom="@dimen/spacing_md"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sign_in_to_continue"
+                        style="@style/TextBodyMedium"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginBottom="@dimen/spacing_xl"/>
+
+                    <!-- Email -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/TextInputPremium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/email_hint"
+                        app:startIconDrawable="@drawable/ic_email"
+                        app:startIconContentDescription="Email"
+                        android:layout_marginBottom="@dimen/spacing_md">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/email"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textEmailAddress"
+                            android:paddingVertical="@dimen/spacing_lg"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Password -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/TextInputPremium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/password_hint"
+                        app:startIconDrawable="@drawable/ic_info"
+                        app:startIconContentDescription="Password"
+                        app:passwordToggleEnabled="true"
+                        android:layout_marginBottom="@dimen/spacing_lg">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/password"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPassword"
+                            android:paddingVertical="@dimen/spacing_lg"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Role Selection -->
+                    <RadioGroup
+                        android:id="@+id/roleRadioGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center_horizontal">
+
+                        <RadioButton
+                            android:id="@+id/clientRadio"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Client"
+                            android:checked="true"
+                            android:layout_marginEnd="16dp"
+                            android:buttonTint="@color/accent_green"/>
+
+                        <RadioButton
+                            android:id="@+id/shelterRadio"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Shelter"
+                            android:buttonTint="@color/accent_green"/>
+                    </RadioGroup>
+
+                    <!-- Login Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/loginBtn"
+                        style="@style/ButtonPremiumPrimary"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/btn_height_lg"
+                        android:text="@string/login"
+                        android:layout_marginTop="@dimen/spacing_xxl"
+                        android:layout_marginBottom="@dimen/spacing_xxl"/>
+
+                    <!-- OR Divider -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xxl"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/stroke_light"
+                            android:layout_weight="1"
+                            android:background="@color/premium_divider_light" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/spacing_lg"
+                            android:text="@string/or_text"
+                            style="@style/TextLabelSmall"
+                            android:textColor="@color/premium_text_tertiary" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/stroke_light"
+                            android:layout_weight="1"
+                            android:background="@color/premium_divider_light" />
+                    </LinearLayout>
+
+                    <!-- Google Sign In -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xxl">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/googleSignInBtn"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/btn_height_md"
+                            app:cardCornerRadius="@dimen/radius_md"
+                            app:cardElevation="@dimen/elevation_sm"
+                            app:strokeWidth="@dimen/stroke_light"
+                            app:strokeColor="@color/premium_border_light"
+                            app:cardBackgroundColor="@color/premium_surface_elevated"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="@dimen/icon_md"
+                                    android:layout_height="@dimen/icon_md"
+                                    android:src="@drawable/ic_google"
+                                    android:contentDescription="Google Logo" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/spacing_md"
+                                    android:text="@string/continue_with_google"
+                                    style="@style/TextLabelLarge"
+                                    android:textColor="@color/premium_text_primary" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <ProgressBar
+                            android:id="@+id/googleSignInProgress"
+                            android:layout_width="@dimen/icon_lg"
+                            android:layout_height="@dimen/icon_lg"
+                            android:layout_gravity="center"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <!-- Shelter Login Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/shelterLoginLink"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:layout_gravity="center_horizontal"
+                        android:text="@string/shelter_login"
+                        android:textAllCaps="false"
+                        android:textColor="@color/premium_text_secondary"
+                        app:icon="@drawable/ic_info"
+                        app:iconTint="@color/premium_text_secondary"
+                        app:iconPadding="@dimen/spacing_sm"/>
+
+                    <!-- Attractive Admin Login Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/adminLoginLink"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:layout_gravity="center_horizontal"
+                        android:text="@string/admin_login"
+                        android:textAllCaps="false"
+                        android:textColor="@color/premium_text_secondary"
+                        app:icon="@drawable/ic_info"
+                        app:iconTint="@color/premium_text_secondary"
+                        app:iconPadding="@dimen/spacing_sm"/>
+
+                    <!-- Register -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/spacing_xxl"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/new_here"
+                            style="@style/TextBodySmall"
+                            android:textColor="@color/premium_text_secondary"/>
+
+                        <TextView
+                            android:id="@+id/registerLink"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_sm"
+                            android:text="@string/create_account"
+                            style="@style/TextBodySmall"
+                            android:textStyle="bold"
+                            android:textColor="@color/premium_primary"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

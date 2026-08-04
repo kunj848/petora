@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Data Stores Configuration for Shelter DFD Level 1 -->
+
+    <!-- DS1: Pets Collection -->
+    <item name="datastore_ds1" type="id"/>
+    <string name="datastore_ds1_id">DS1</string>
+    <string name="datastore_ds1_name">Pets Collection</string>
+    <string name="datastore_ds1_path">/pets/{petId}</string>
+    <string name="datastore_ds1_type">Firestore Collection</string>
+    <string name="datastore_ds1_description">Store complete information for all pets in the shelter</string>
+    <string name="datastore_ds1_color">#E8F5E9</string>
+
+    <!-- DS1 Fields -->
+    <string-array name="datastore_ds1_fields">
+        <item>petId (UUID) - Primary Key</item>
+        <item>name (string) - Pet name</item>
+        <item>breed (string) - Pet breed</item>
+        <item>age (number) - Pet age in years</item>
+        <item>size (enum) - SMALL, MEDIUM, LARGE</item>
+        <item>color (string) - Primary color</item>
+        <item>gender (enum) - MALE, FEMALE</item>
+        <item>status (enum) - AVAILABLE, ADOPTED, ARCHIVED</item>
+        <item>medicalStatus (object) - Health information</item>
+        <item>images (array) - Image URLs</item>
+        <item>adoptionDate (timestamp) - When adopted</item>
+        <item>adoptedBy (string) - Adopter ID</item>
+        <item>createdAt (timestamp) - Record creation</item>
+        <item>updatedAt (timestamp) - Last update</item>
+        <item>createdBy (string) - Admin ID</item>
+        <item>updatedBy (string) - Updater ID</item>
+        <item>archivedAt (timestamp) - Archive date</item>
+        <item>archivedReason (string) - Why archived</item>
+    </string-array>
+
+    <!-- DS1 Indexes -->
+    <string-array name="datastore_ds1_indexes">
+        <item>status (Ascending)</item>
+        <item>breed, status (Composite)</item>
+        <item>createdAt (Descending)</item>
+    </string-array>
+
+    <!-- DS1 Status Values -->
+    <string-array name="datastore_ds1_status_values">
+        <item>AVAILABLE - Pet is available for adoption</item>
+        <item>ADOPTED - Pet has been adopted</item>
+        <item>ARCHIVED - Pet is archived/removed from active list</item>
+    </string-array>
+
+    <!-- DS1 Access Pattern -->
+    <string-array name="datastore_ds1_access">
+        <item>P1 - Write (INSERT, UPDATE, DELETE)</item>
+        <item>P2 - Read/Write (UPDATE status)</item>
+        <item>P3 - Read (Get pet name)</item>
+        <item>P4 - Read (Pet info)</item>
+        <item>P5 - Read (Aggregation)</item>
+    </string-array>
+
+    <!-- DS2: Adoption Requests Collection -->
+    <item name="datastore_ds2" type="id"/>
+    <string name="datastore_ds2_id">DS2</string>
+    <string name="datastore_ds2_name">Adoption Requests</string>
+    <string name="datastore_ds2_path">/adoptionRequests/{requestId}</string>
+    <string name="datastore_ds2_type">Firestore Collection</string>
+    <string name="datastore_ds2_description">Track all adoption requests submitted by adopters</string>
+    <string name="datastore_ds2_color">#E3F2FD</string>
+
+    <!-- DS2 Fields -->
+    <string-array name="datastore_ds2_fields">
+        <item>requestId (UUID) - Primary Key</item>
+        <item>petId (string) - Foreign Key to DS1</item>
+        <item>adopterId (string) - Foreign Key to DS3</item>
+        <item>status (enum) - PENDING, APPROVED, REJECTED</item>
+        <item>submittedDate (timestamp) - Submission date</item>
+        <item>submittedTime (string) - Human-readable time</item>
+        <item>reasonForAdoption (string) - Why adopter wants pet</item>
+        <item>previousPetsExperience (string) - Adopter experience</item>
+        <item>reviewedDate (timestamp) - Review date</item>
+        <item>approvalDate (timestamp) - Approval date</item>
+        <item>rejectionDate (timestamp) - Rejection date</item>
+        <item>rejectionReason (string) - Why rejected</item>
+        <item>adminFeedback (string) - Admin notes</item>
+        <item>adminId (string) - Admin who decided</item>
+        <item>notificationSent (boolean) - Notification sent flag</item>
+        <item>notificationSentDate (timestamp) - Sent date</item>
+    </string-array>
+
+    <!-- DS2 Status Values -->
+    <string-array name="datastore_ds2_status_values">
+        <item>PENDING - Awaiting admin review</item>
+        <item>APPROVED - Admin approved adoption</item>
+        <item>REJECTED - Admin rejected adoption</item>
+    </string-array>
+
+    <!-- DS2 Indexes -->
+    <string-array name="datastore_ds2_indexes">
+        <item>status (Ascending)</item>
+        <item>adopterId, status (Composite)</item>
+        <item>submittedDate (Descending)</item>
+    </string-array>
+
+    <!-- DS3: Adopters/Users Collection -->
+    <item name="datastore_ds3" type="id"/>
+    <string name="datastore_ds3_id">DS3</string>
+    <string name="datastore_ds3_name">Adopters/Users</string>
+    <string name="datastore_ds3_path">/users/{userId}</string>
+    <string name="datastore_ds3_type">Firestore Collection</string>
+    <string name="datastore_ds3_description">Store user profiles for adopters and admin staff</string>
+    <string name="datastore_ds3_color">#F3E5F5</string>
+
+    <!-- DS3 Fields -->
+    <string-array name="datastore_ds3_fields">
+        <item>userId (UUID) - Primary Key</item>
+        <item>userType (enum) - ADMIN, ADOPTER</item>
+        <item>name (string) - Full name</item>
+        <item>email (string) - Email address (unique)</item>
+        <item>phone (string) - Contact phone</item>
+        <item>address (string) - Street address</item>
+        <item>city (string) - City</item>
+        <item>state (string) - State/Province</item>
+        <item>zipCode (string) - Postal code</item>
+        <item>fcmToken (string) - Firebase Cloud Messaging token</item>
+        <item>fcmTokenUpdatedAt (timestamp) - Token update date</item>
+        <item>previousAdoptions (array) - Pet IDs adopted</item>
+        <item>adoptionHistory (array) - Detailed adoption records</item>
+        <item>accountStatus (enum) - ACTIVE, INACTIVE, SUSPENDED</item>
+        <item>idProof (object) - Verification documents</item>
+        <item>registeredAt (timestamp) - Registration date</item>
+        <item>updatedAt (timestamp) - Last update</item>
+        <item>lastLogin (timestamp) - Last login date</item>
+        <item>role (enum) - User role</item>
+        <item>permissions (array) - User permissions</item>
+    </string-array>
+
+    <!-- DS3 Indexes -->
+    <string-array name="datastore_ds3_indexes">
+        <item>email (Ascending, Unique)</item>
+        <item>userType (Ascending)</item>
+        <item>accountStatus (Ascending)</item>
+    </string-array>
+
+    <!-- DS3 Account Status Values -->
+    <string-array name="datastore_ds3_account_status">
+        <item>ACTIVE - Account is active</item>
+        <item>INACTIVE - Account is inactive</item>
+        <item>SUSPENDED - Account is suspended</item>
+    </string-array>
+
+    <!-- DS4: Medical Records Collection -->
+    <item name="datastore_ds4" type="id"/>
+    <string name="datastore_ds4_id">DS4</string>
+    <string name="datastore_ds4_name">Medical Records</string>
+    <string name="datastore_ds4_path">/medicalRecords/{recordId}</string>
+    <string name="datastore_ds4_type">Firestore Collection</string>
+    <string name="datastore_ds4_description">Maintain detailed medical history for each pet</string>
+    <string name="datastore_ds4_color">#FFF3E0</string>
+
+    <!-- DS4 Fields -->
+    <string-array name="datastore_ds4_fields">
+        <item>recordId (UUID) - Primary Key</item>
+        <item>petId (string) - Foreign Key to DS1</item>
+        <item>visitDate (date) - Visit date</item>
+        <item>visitTime (timestamp) - Exact visit time</item>
+        <item>veterinarian (string) - Vet name</item>
+        <item>clinic (string) - Clinic/Hospital name</item>
+        <item>diagnosis (string) - Diagnosis</item>
+        <item>treatment (string) - Treatment provided</item>
+        <item>medications (array) - Prescribed medications</item>
+        <item>notes (string) - Additional notes</item>
+        <item>nextFollowUp (date) - Follow-up date</item>
+        <item>cost (number) - Visit cost</item>
+        <item>invoiceUrl (string) - Invoice link</item>
+        <item>documentUrl (string) - Medical records PDF</item>
+        <item>createdAt (timestamp) - Record creation</item>
+        <item>updatedAt (timestamp) - Last update</item>
+    </string-array>
+
+    <!-- DS4 Indexes -->
+    <string-array name="datastore_ds4_indexes">
+        <item>petId (Ascending)</item>
+        <item>petId, visitDate (Descending Composite)</item>
+    </string-array>
+
+    <!-- DS4 Access Pattern -->
+    <string-array name="datastore_ds4_access">
+        <item>P1 - Write (CREATE new records)</item>
+        <item>P2 - Read (Medical history)</item>
+        <item>P4 - Read (Display medical report)</item>
+        <item>P5 - Read (Health statistics)</item>
+    </string-array>
+
+    <!-- Data Store Relationships -->
+    <string-array name="datastore_relationships">
+        <item>DS1 → DS2: One-to-Many (Pet to Requests)</item>
+        <item>DS1 → DS4: One-to-Many (Pet to Medical Records)</item>
+        <item>DS3 → DS2: One-to-Many (User to Requests)</item>
+        <item>DS2.petId → DS1.petId: Foreign Key</item>
+        <item>DS2.adopterId → DS3.userId: Foreign Key</item>
+        <item>DS4.petId → DS1.petId: Foreign Key</item>
+    </string-array>
+
+    <!-- Data Store Count Summary -->
+    <integer name="total_datastores">4</integer>
+    <integer name="firestore_collections">4</integer>
+    <integer name="total_fields">70</integer>
+    <integer name="total_indexes">9</integer>
+
+</resources>
+

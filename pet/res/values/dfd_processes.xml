@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Processes Configuration for Shelter DFD Level 1 -->
+
+    <!-- P0: Authentication & Main Menu -->
+    <item name="process_p0" type="id"/>
+    <string name="process_p0_id">P0</string>
+    <string name="process_p0_name">Authentication</string>
+    <string name="process_p0_description">Main system entry point and authentication</string>
+    <string name="process_p0_type">Entry Process</string>
+    <string name="process_p0_color">#9C27B0</string>
+    <string name="process_p0_level">Level 0</string>
+
+    <string-array name="process_p0_inputs">
+        <item>Admin credentials (username, password)</item>
+        <item>Login request</item>
+    </string-array>
+
+    <string-array name="process_p0_outputs">
+        <item>Authentication status (Success/Failure)</item>
+        <item>Session token</item>
+        <item>Main menu options</item>
+    </string-array>
+
+    <string-array name="process_p0_datastores">
+        <item>DS3 - Verify credentials</item>
+    </string-array>
+
+    <!-- P1: Manage Pets -->
+    <item name="process_p1" type="id"/>
+    <string name="process_p1_id">P1</string>
+    <string name="process_p1_name">Manage Pets</string>
+    <string name="process_p1_description">Complete pet management system (Add, Edit, Delete)</string>
+    <string name="process_p1_type">CRUD Process</string>
+    <string name="process_p1_color">#FF6B6B</string>
+    <string name="process_p1_level">Level 1</string>
+
+    <string-array name="process_p1_inputs">
+        <item>Admin command (Add/Edit/Delete)</item>
+        <item>Pet form data</item>
+        <item>Pet ID (for edit/delete)</item>
+    </string-array>
+
+    <string-array name="process_p1_outputs">
+        <item>Confirmation message</item>
+        <item>Updated pet records</item>
+        <item>Success/Error status</item>
+    </string-array>
+
+    <string-array name="process_p1_datastores">
+        <item>DS1 - Pets (INSERT, UPDATE, DELETE)</item>
+        <item>DS4 - Medical Records (CREATE if needed)</item>
+    </string-array>
+
+    <!-- P1 Sub-processes -->
+    <string-array name="process_p1_subprocesses">
+        <item>P1.1 - Add New Pet</item>
+        <item>P1.2 - Edit Pet</item>
+        <item>P1.3 - Delete/Archive Pet</item>
+    </string-array>
+
+    <!-- P1.1: Add New Pet -->
+    <string name="process_p1_1_name">Add New Pet</string>
+    <string name="process_p1_1_id">P1.1</string>
+    <string name="process_p1_1_type">Create Operation</string>
+    <string-array name="process_p1_1_steps">
+        <item>Validate input fields</item>
+        <item>Check for duplicates</item>
+        <item>Upload images to Firebase Storage</item>
+        <item>Generate unique petId (UUID)</item>
+        <item>Create pet record in DS1</item>
+        <item>Log activity</item>
+        <item>Return confirmation</item>
+    </string-array>
+
+    <!-- P1.2: Edit Pet -->
+    <string name="process_p1_2_name">Edit Pet</string>
+    <string name="process_p1_2_id">P1.2</string>
+    <string name="process_p1_2_type">Update Operation</string>
+    <string-array name="process_p1_2_steps">
+        <item>Validate petId exists</item>
+        <item>Validate input fields</item>
+        <item>Fetch current pet data</item>
+        <item>Merge updates with existing data</item>
+        <item>Update images if provided</item>
+        <item>Create/Update medical record entry</item>
+        <item>Save updated record to DS1</item>
+        <item>Log audit trail</item>
+        <item>Return confirmation</item>
+    </string-array>
+
+    <!-- P1.3: Delete/Archive Pet -->
+    <string name="process_p1_3_name">Delete/Archive Pet</string>
+    <string name="process_p1_3_id">P1.3</string>
+    <string name="process_p1_3_type">Delete/Archive Operation</string>
+    <string-array name="process_p1_3_steps">
+        <item>Validate petId exists</item>
+        <item>Confirm deletion with admin</item>
+        <item>Check for pending adoption requests</item>
+        <item>Archive pet record (soft delete)</item>
+        <item>Auto-reject pending adoption requests</item>
+        <item>Preserve all history and medical records</item>
+        <item>Update pet status to ARCHIVED</item>
+        <item>Log archive event</item>
+        <item>Return confirmation</item>
+    </string-array>
+
+    <!-- P2: Review Adoption Requests -->
+    <item name="process_p2" type="id"/>
+    <string name="process_p2_id">P2</string>
+    <string name="process_p2_name">Review Adoption Requests</string>
+    <string name="process_p2_description">Review and process adoption requests with approval/rejection</string>
+    <string name="process_p2_type">Decision Process</string>
+    <string name="process_p2_color">#4ECDC4</string>
+    <string name="process_p2_level">Level 1</string>
+
+    <string-array name="process_p2_subprocesses">
+        <item>P2.1 - View Pending Requests</item>
+        <item>P2.2 - Review Details</item>
+        <item>P2.3 - Make Decision</item>
+        <item>P2.4 - Approve Adoption</item>
+        <item>P2.5 - Reject Adoption</item>
+    </string-array>
+
+    <string-array name="process_p2_datastores">
+        <item>DS2 - Adoption Requests</item>
+        <item>DS1 - Pets</item>
+        <item>DS3 - Adopters</item>
+        <item>DS4 - Medical Records</item>
+    </string-array>
+
+    <!-- P3: Send Notifications -->
+    <item name="process_p3" type="id"/>
+    <string name="process_p3_id">P3</string>
+    <string name="process_p3_name">Send Notifications</string>
+    <string name="process_p3_description">Send FCM push notifications to adopters</string>
+    <string name="process_p3_type">Support Process</string>
+    <string name="process_p3_color">#95E1D3</string>
+    <string name="process_p3_level">Level 1</string>
+
+    <string name="process_p3_trigger">After adoption decision (P2.4 or P2.5)</string>
+    <string name="process_p3_external_service">E3 - Firebase Cloud Messaging</string>
+
+    <string-array name="process_p3_steps">
+        <item>Receive decision data from P2</item>
+        <item>Validate adopter exists in DS3</item>
+        <item>Fetch adopter FCM token</item>
+        <item>Handle invalid tokens</item>
+        <item>Fetch pet name from DS1</item>
+        <item>Build notification payload</item>
+        <item>Call FCM API (E3)</item>
+        <item>Handle response and retries</item>
+        <item>Update DS2 with notification status</item>
+        <item>Return status</item>
+    </string-array>
+
+    <!-- P4: Access Medical Records -->
+    <item name="process_p4" type="id"/>
+    <string name="process_p4_id">P4</string>
+    <string name="process_p4_name">Access Medical Records</string>
+    <string name="process_p4_description">Retrieve and display complete medical history for pets</string>
+    <string name="process_p4_type">Query Process</string>
+    <string name="process_p4_color">#F38181</string>
+    <string name="process_p4_level">Level 1</string>
+
+    <string-array name="process_p4_outputs">
+        <item>Medical history list</item>
+        <item>Current medications</item>
+        <item>Next scheduled checkup</item>
+        <item>Health alerts</item>
+    </string-array>
+
+    <string-array name="process_p4_datastores">
+        <item>DS4 - Medical Records (Primary)</item>
+        <item>DS1 - Pet information (Secondary)</item>
+    </string-array>
+
+    <!-- P5: View Statistics -->
+    <item name="process_p5" type="id"/>
+    <string name="process_p5_id">P5</string>
+    <string name="process_p5_name">View Statistics</string>
+    <string name="process_p5_description">Display system-wide statistics and analytics</string>
+    <string name="process_p5_type">Analytics Process</string>
+    <string name="process_p5_color">#AA96DA</string>
+    <string name="process_p5_level">Level 1</string>
+
+    <string-array name="process_p5_metrics">
+        <item>Total pets in shelter</item>
+        <item>Available pets count</item>
+        <item>Adopted pets count</item>
+        <item>Archived pets count</item>
+        <item>Pets by breed distribution</item>
+        <item>Average pet age</item>
+        <item>Total adoption requests</item>
+        <item>Pending requests count</item>
+        <item>Approved adoptions</item>
+        <item>Rejected requests</item>
+        <item>Approval rate percentage</item>
+        <item>Average review time</item>
+    </string-array>
+
+    <!-- Process Count Summary -->
+    <integer name="total_processes">6</integer>
+    <integer name="main_processes">6</integer>
+    <integer name="sub_processes">8</integer>
+    <integer name="total_all_processes">14</integer>
+
+</resources>
+

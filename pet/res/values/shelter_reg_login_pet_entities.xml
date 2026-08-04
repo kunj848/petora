@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SHELTER REGISTRATION, LOGIN & ADD PET DFD LEVEL 1 -->
+    <!-- External Entities Configuration -->
+
+    <!-- E1: New Shelter (Registration) -->
+    <item name="entity_new_shelter" type="id"/>
+    <string name="entity_new_shelter_id">E1</string>
+    <string name="entity_new_shelter_name">New Shelter (Registration)</string>
+    <string name="entity_new_shelter_type">External Entity</string>
+    <string name="entity_new_shelter_description">New shelter organization registering for the first time</string>
+    <string name="entity_new_shelter_color">#FF6B6B</string>
+    <string name="entity_new_shelter_role">User registering new account</string>
+
+    <string-array name="entity_new_shelter_inputs">
+        <item>Shelter name</item>
+        <item>Email address</item>
+        <item>Password</item>
+        <item>Phone number</item>
+        <item>Address</item>
+        <item>City, State, Zip</item>
+        <item>License information</item>
+    </string-array>
+
+    <string-array name="entity_new_shelter_outputs">
+        <item>Verification email</item>
+        <item>Registration confirmation</item>
+        <item>Account created notification</item>
+    </string-array>
+
+    <string-array name="entity_new_shelter_processes">
+        <item>P1 - Shelter Registration</item>
+        <item>P2 - Validate Registration Data</item>
+        <item>P3 - Send Verification Email</item>
+        <item>P4 - Verify Email</item>
+        <item>P5 - Create Shelter Account</item>
+    </string-array>
+
+    <!-- E2: Existing Shelter (Login) -->
+    <item name="entity_existing_shelter" type="id"/>
+    <string name="entity_existing_shelter_id">E2</string>
+    <string name="entity_existing_shelter_name">Existing Shelter (Login)</string>
+    <string name="entity_existing_shelter_type">External Entity</string>
+    <string name="entity_existing_shelter_description">Existing shelter logging into their account</string>
+    <string name="entity_existing_shelter_color">#2196F3</string>
+    <string name="entity_existing_shelter_role">User logging in to manage shelter</string>
+
+    <string-array name="entity_existing_shelter_inputs">
+        <item>Email address</item>
+        <item>Password</item>
+    </string-array>
+
+    <string-array name="entity_existing_shelter_outputs">
+        <item>Session token</item>
+        <item>Dashboard access</item>
+        <item>Menu options</item>
+    </string-array>
+
+    <string-array name="entity_existing_shelter_processes">
+        <item>P6 - Shelter Login</item>
+        <item>P7 - Verify Credentials</item>
+        <item>P8 - Show Dashboard</item>
+        <item>P9 - Add New Pet (sub-process)</item>
+    </string-array>
+
+    <!-- E3: Email Service -->
+    <item name="entity_email_service" type="id"/>
+    <string name="entity_email_service_id">E3</string>
+    <string name="entity_email_service_name">Email Service</string>
+    <string name="entity_email_service_type">External Service</string>
+    <string name="entity_email_service_description">Third-party email service for sending verification emails</string>
+    <string name="entity_email_service_color">#FF9800</string>
+    <string name="entity_email_service_provider">SendGrid, AWS SES, Gmail API</string>
+
+    <string-array name="entity_email_service_inputs">
+        <item>Email address</item>
+        <item>Verification code</item>
+        <item>Verification link</item>
+        <item>Email template</item>
+    </string-array>
+
+    <string-array name="entity_email_service_outputs">
+        <item>Email delivery status</item>
+        <item>Delivery confirmation</item>
+    </string-array>
+
+    <string-array name="entity_email_service_processes">
+        <item>P3 - Send Verification Email</item>
+    </string-array>
+
+    <!-- E4: Firebase Auth Service -->
+    <item name="entity_firebase_auth" type="id"/>
+    <string name="entity_firebase_auth_id">E4</string>
+    <string name="entity_firebase_auth_name">Firebase Auth Service</string>
+    <string name="entity_firebase_auth_type">External Service</string>
+    <string name="entity_firebase_auth_description">Firebase Authentication service for secure authentication</string>
+    <string name="entity_firebase_auth_color">#4CAF50</string>
+    <string name="entity_firebase_auth_provider">Google Firebase</string>
+
+    <string-array name="entity_firebase_auth_inputs">
+        <item>Email</item>
+        <item>Password hash</item>
+        <item>Account creation request</item>
+    </string-array>
+
+    <string-array name="entity_firebase_auth_outputs">
+        <item>Auth token</item>
+        <item>Auth confirmation</item>
+    </string-array>
+
+    <string-array name="entity_firebase_auth_processes">
+        <item>P5 - Create Shelter Account</item>
+        <item>P7 - Verify Credentials</item>
+    </string-array>
+
+    <!-- E5: Admin User (Add Pet Context) -->
+    <item name="entity_admin_user" type="id"/>
+    <string name="entity_admin_user_id">E5</string>
+    <string name="entity_admin_user_name">Shelter Admin (Add Pet)</string>
+    <string name="entity_admin_user_type">External Entity</string>
+    <string name="entity_admin_user_description">Shelter admin adding new pets to the system</string>
+    <string name="entity_admin_user_color">#9C27B0</string>
+    <string name="entity_admin_user_role">Shelter staff adding pet information</string>
+
+    <string-array name="entity_admin_user_inputs">
+        <item>Pet name</item>
+        <item>Breed</item>
+        <item>Age</item>
+        <item>Size</item>
+        <item>Gender</item>
+        <item>Medical status</item>
+        <item>Pet images</item>
+    </string-array>
+
+    <string-array name="entity_admin_user_outputs">
+        <item>Pet added confirmation</item>
+        <item>Pet ID</item>
+        <item>Success/Error message</item>
+    </string-array>
+
+    <string-array name="entity_admin_user_processes">
+        <item>P9 - Add New Pet</item>
+        <item>P10 - Validate Pet Data</item>
+        <item>P11 - Save Pet to Database</item>
+    </string-array>
+
+    <!-- Entity Summary -->
+    <integer name="total_entities">5</integer>
+    <integer name="external_entities">5</integer>
+    <integer name="external_services">2</integer>
+
+    <string-array name="all_entities_list">
+        <item>E1 - New Shelter (Registration)</item>
+        <item>E2 - Existing Shelter (Login)</item>
+        <item>E3 - Email Service (Verification)</item>
+        <item>E4 - Firebase Auth Service</item>
+        <item>E5 - Shelter Admin (Add Pet)</item>
+    </string-array>
+
+</resources>
+

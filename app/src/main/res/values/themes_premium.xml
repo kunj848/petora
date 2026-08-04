@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ====== ULTRA-PREMIUM LIGHT THEME ====== -->
+    <style name="ThemePremiumLight" parent="Theme.MaterialComponents.Light.NoActionBar">
+
+        <!-- Primary Colors -->
+        <item name="colorPrimary">@color/premium_primary</item>
+        <item name="colorPrimaryVariant">@color/premium_primary_dark</item>
+        <item name="colorPrimaryContainer">@color/premium_primary_faded</item>
+
+        <!-- Accent Colors -->
+
+        <!-- Background & Surface -->
+        <item name="android:colorBackground">@color/premium_bg_light</item>
+        <item name="android:colorForeground">@color/premium_text_primary</item>
+        <item name="colorSurface">@color/premium_surface_light</item>
+
+        <!-- Text Colors -->
+        <item name="android:textColorPrimary">@color/premium_text_primary</item>
+        <item name="android:textColorSecondary">@color/premium_text_secondary</item>
+        <item name="android:textColorTertiary">@color/premium_text_tertiary</item>
+        <item name="android:textColorHint">@color/premium_text_hint</item>
+
+        <!-- Status Colors -->
+        <item name="colorError">@color/premium_status_error</item>
+        <item name="colorErrorContainer">@color/premium_status_error</item>
+
+        <!-- Material Components -->
+        <item name="buttonStyle">@style/ButtonPremiumPrimary</item>
+        <item name="materialCardViewStyle">@style/CardPremium</item>
+        <item name="textInputStyle">@style/TextInputPremium</item>
+        <item name="chipStyle">@style/ChipPremium</item>
+        <item name="bottomNavigationStyle">@style/BottomNavigationPremium</item>
+
+        <!-- Action Bar / Toolbar -->
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+
+        <!-- Status Bar -->
+        <item name="android:statusBarColor">@color/premium_bg_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Navigation Bar -->
+        <item name="android:navigationBarColor">@color/premium_bg_light</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- Window Attributes -->
+        <item name="android:windowBackground">@color/premium_bg_light</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <!-- Animation -->
+        <item name="android:windowAnimationStyle">@style/WindowAnimationPremium</item>
+
+        <!-- Text Styles -->
+        <item name="textAppearanceDisplayLarge">@style/TextDisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextDisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextDisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextHeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextHeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextHeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextTitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextTitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextTitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextBodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextBodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextBodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextLabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextLabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextLabelSmall</item>
+
+    </style>
+
+    <!-- ====== WINDOW ANIMATIONS ====== -->
+    <style name="WindowAnimationPremium">
+        <item name="android:activityOpenEnterAnimation">@anim/activity_open_enter_premium</item>
+        <item name="android:activityOpenExitAnimation">@anim/activity_open_exit_premium</item>
+        <item name="android:activityCloseEnterAnimation">@anim/activity_close_enter_premium</item>
+        <item name="android:activityCloseExitAnimation">@anim/activity_close_exit_premium</item>
+    </style>
+
+</resources>
+

@@ -1,0 +1,13 @@
+<resources>
+    <string-array name="gender_options">
+        <item>Any</item>
+        <item>Male</item>
+        <item>Female</item>
+    </string-array>
+    <string-array name="size_options">
+        <item>Any</item>
+        <item>Small</item>
+        <item>Medium</item>
+        <item>Large</item>
+    </string-array>
+</resources>

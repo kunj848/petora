@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/client_navigation"
+    app:startDestination="@id/clientHomeFragment">
+
+    <fragment
+        android:id="@+id/clientHomeFragment"
+        android:name="com.example.pet.fragments.ClientHomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_client_home" />
+
+    <fragment
+        android:id="@+id/clientAdoptionFragment"
+        android:name="com.example.pet.fragments.ClientAdoptionFragment"
+        android:label="Adoption"
+        tools:layout="@layout/fragment_client_adoption" />
+
+    <fragment
+        android:id="@+id/clientFoodFragment"
+        android:name="com.example.pet.fragments.ClientFoodFragment"
+        android:label="Food"
+        tools:layout="@layout/fragment_client_food" />
+
+    <fragment
+        android:id="@+id/clientProfileFragment"
+        android:name="com.example.pet.fragments.ClientProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_client_profile" />
+
+</navigation>
+

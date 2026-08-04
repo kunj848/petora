@@ -1,0 +1,24 @@
+graph LR
+    subgraph "Petora AI Adoption System"
+        P0((Petora AI Platform))
+    end
+
+    U[Adopter / User]
+    S[Shelter Administrator]
+    AI[AI & External Services]
+
+    %% Adopter Flows
+    U -- "Search Filters & Breed Scan Request" --> P0
+    U -- "Adoption Application Form" --> P0
+    P0 -- "Pet Recommendations & Scan Results" --> U
+    P0 -- "Adoption Status Notifications" --> U
+
+    %% Shelter Flows
+    S -- "Pet Listings & Medical Records" --> P0
+    S -- "Application Review (Approve/Reject)" --> P0
+    P0 -- "Adoption Request Notifications" --> S
+    P0 -- "Shelter Dashboard Stats" --> S
+
+    %% External Services
+    P0 -- "Analyze Breed Image" --> AI
+    AI -- "Breed & Diet Data" --> P0

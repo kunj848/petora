@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Data Flows Configuration for Shelter DFD Level 1 -->
+
+    <!-- Data Flow 1: Admin Authentication -->
+    <item name="dataflow_authentication" type="id"/>
+    <string name="dataflow_authentication_id">FLOW_AUTH</string>
+    <string name="dataflow_authentication_name">Admin Authentication</string>
+    <string name="dataflow_authentication_source">E1 - Shelter Admin</string>
+    <string name="dataflow_authentication_target">P0 - Authentication</string>
+
+    <string-array name="dataflow_authentication_input">
+        <item>Username</item>
+        <item>Password</item>
+        <item>Login request</item>
+    </string-array>
+
+    <string-array name="dataflow_authentication_output">
+        <item>Session token</item>
+        <item>Admin permissions</item>
+        <item>Menu options</item>
+    </string-array>
+
+    <string-array name="dataflow_authentication_datastores">
+        <item>DS3 - Verify credentials</item>
+    </string-array>
+
+    <!-- Data Flow 2: Pet Management -->
+    <item name="dataflow_pet_management" type="id"/>
+    <string name="dataflow_pet_management_id">FLOW_PET_MGMT</string>
+    <string name="dataflow_pet_management_name">Pet Management Data Flow</string>
+    <string name="dataflow_pet_management_source">E1 - Shelter Admin</string>
+    <string name="dataflow_pet_management_target">P1 - Manage Pets</string>
+
+    <string-array name="dataflow_pet_management_input">
+        <item>Command (Add/Edit/Delete)</item>
+        <item>Pet name</item>
+        <item>Breed</item>
+        <item>Age</item>
+        <item>Size</item>
+        <item>Gender</item>
+        <item>Medical status</item>
+        <item>Images</item>
+    </string-array>
+
+    <string-array name="dataflow_pet_management_output">
+        <item>Confirmation message</item>
+        <item>Pet ID (for new pets)</item>
+        <item>Updated pet record</item>
+    </string-array>
+
+    <string-array name="dataflow_pet_management_datastores">
+        <item>DS1 - Pets (Write)</item>
+        <item>DS4 - Medical Records (Conditional)</item>
+    </string-array>
+
+    <!-- Data Flow 3: Adoption Review -->
+    <item name="dataflow_adoption_review" type="id"/>
+    <string name="dataflow_adoption_review_id">FLOW_ADOPTION_REVIEW</string>
+    <string name="dataflow_adoption_review_name">Adoption Review Data Flow</string>
+    <string name="dataflow_adoption_review_source">E1 - Shelter Admin</string>
+    <string name="dataflow_adoption_review_target">P2 - Review Adoption Requests</string>
+
+    <string-array name="dataflow_adoption_review_input">
+        <item>Review command</item>
+        <item>Selected request ID</item>
+        <item>Approval/Rejection decision</item>
+        <item>Feedback (if reject)</item>
+    </string-array>
+
+    <string-array name="dataflow_adoption_review_output">
+        <item>Request list (pending)</item>
+        <item>Request details</item>
+        <item>Decision confirmation</item>
+    </string-array>
+
+    <string-array name="dataflow_adoption_review_datastores">
+        <item>DS2 - Requests (Read/Write)</item>
+        <item>DS1 - Pets (Read/Write)</item>
+        <item>DS3 - Adopters (Read)</item>
+        <item>DS4 - Medical (Read)</item>
+    </string-array>
+
+    <!-- Data Flow 4: Notifications -->
+    <item name="dataflow_notifications" type="id"/>
+    <string name="dataflow_notifications_id">FLOW_NOTIFICATIONS</string>
+    <string name="dataflow_notifications_name">Notifications Data Flow</string>
+    <string name="dataflow_notifications_source">P3 - Send Notifications</string>
+    <string name="dataflow_notifications_target">E3 - Firebase Cloud Messaging</string>
+
+    <string-array name="dataflow_notifications_input">
+        <item>FCM Token</item>
+        <item>Decision (Approved/Rejected)</item>
+        <item>Pet name</item>
+        <item>Feedback (if applicable)</item>
+    </string-array>
+
+    <string-array name="dataflow_notifications_output">
+        <item>Delivery confirmation</item>
+        <item>Message ID</item>
+        <item>Delivery status</item>
+    </string-array>
+
+    <string-array name="dataflow_notifications_datastores">
+        <item>DS3 - Adopters (Read FCM token)</item>
+        <item>DS2 - Requests (Update flag)</item>
+    </string-array>
+
+    <!-- FCM to Adopter Notification -->
+    <string name="dataflow_fcm_to_adopter_source">E3 - Firebase Cloud Messaging</string>
+    <string name="dataflow_fcm_to_adopter_target">E2 - Adopter (Mobile device)</string>
+    <string name="dataflow_fcm_to_adopter_name">Push Notification Delivery</string>
+
+    <string-array name="dataflow_fcm_to_adopter_content">
+        <item>Title: Adoption Decision</item>
+        <item>Message: Approval/Rejection notification</item>
+        <item>Data: Request details</item>
+    </string-array>
+
+    <!-- Data Flow 5: Medical Records Access -->
+    <item name="dataflow_medical_records" type="id"/>
+    <string name="dataflow_medical_records_id">FLOW_MEDICAL</string>
+    <string name="dataflow_medical_records_name">Medical Records Data Flow</string>
+    <string name="dataflow_medical_records_source">E1 - Shelter Admin</string>
+    <string name="dataflow_medical_records_target">P4 - Access Medical Records</string>
+
+    <string-array name="dataflow_medical_records_input">
+        <item>Pet ID selection</item>
+    </string-array>
+
+    <string-array name="dataflow_medical_records_output">
+        <item>Medical history list</item>
+        <item>Current medications</item>
+        <item>Health status</item>
+        <item>Next checkup date</item>
+    </string-array>
+
+    <string-array name="dataflow_medical_records_datastores">
+        <item>DS4 - Medical Records (Read)</item>
+        <item>DS1 - Pets (Read)</item>
+    </string-array>
+
+    <!-- Data Flow 6: Statistics Dashboard -->
+    <item name="dataflow_statistics" type="id"/>
+    <string name="dataflow_statistics_id">FLOW_STATISTICS</string>
+    <string name="dataflow_statistics_name">Statistics Dashboard Data Flow</string>
+    <string name="dataflow_statistics_source">E1 - Shelter Admin</string>
+    <string name="dataflow_statistics_target">P5 - View Statistics</string>
+
+    <string-array name="dataflow_statistics_input">
+        <item>Dashboard load request</item>
+    </string-array>
+
+    <string-array name="dataflow_statistics_output">
+        <item>Pet statistics</item>
+        <item>Adoption statistics</item>
+        <item>Operational metrics</item>
+        <item>Charts data</item>
+    </string-array>
+
+    <string-array name="dataflow_statistics_datastores">
+        <item>DS1 - Pets (Aggregate read)</item>
+        <item>DS2 - Requests (Aggregate read)</item>
+    </string-array>
+
+    <!-- Critical Data Flows Summary -->
+    <string-array name="critical_dataflows">
+        <item>FLOW_AUTH - Admin authentication</item>
+        <item>FLOW_PET_MGMT - Pet CRUD operations</item>
+        <item>FLOW_ADOPTION_REVIEW - Request approval/rejection</item>
+        <item>FLOW_NOTIFICATIONS - Decision notifications</item>
+        <item>FLOW_MEDICAL - Medical history retrieval</item>
+        <item>FLOW_STATISTICS - Dashboard metrics</item>
+    </string-array>
+
+    <!-- Data Flow Rules -->
+    <string-array name="dataflow_rules">
+        <item>All flows must be labeled</item>
+        <item>No entity-to-entity flows (must go through process)</item>
+        <item>Data flows show input/output of processes</item>
+        <item>Data stores can be accessed by multiple processes</item>
+        <item>External entities only interact with processes</item>
+        <item>Notifications flow through external service (FCM)</item>
+    </string-array>
+
+    <!-- Data Flow Count Summary -->
+    <integer name="total_dataflows">6</integer>
+    <integer name="critical_dataflows">6</integer>
+    <integer name="total_connections">15</integer>
+
+</resources>
+

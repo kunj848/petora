@@ -1,0 +1,34 @@
+graph TD
+    S([Shelter Admin])
+    db[(Firestore)]
+    ai{{AI Engine}}
+    fcm((FCM Notification))
+
+    subgraph "Petora Shelter System (Level 1 DFD)"
+        P1[2.1 Pet Intake & AI Assist]
+        P2[2.2 Adoption Request Review]
+        P3[2.3 Inventory & Status MGMT]
+        P4[2.4 Dashboard & Analytics]
+    end
+
+    %% Flow 2.1
+    S -- "Pet Image & Base Info" --> P1
+    P1 -- "Breed & Diet Insights" --> S
+    P1 <--> db
+    P1 -- "Request Inference" --> ai
+    ai -- "AI Results" --> P1
+
+    %% Flow 2.2
+    db -- "New Application Alert" --> P2
+    P2 -- "Application List" --> S
+    S -- "Approval / Rejection" --> P2
+    P2 --> db
+    P2 -- "Trigger Status Update" --> fcm
+
+    %% Flow 2.3
+    S -- "Health / Vaccination Updates" --> P3
+    P3 --> db
+
+    %% Flow 2.4
+    db -- "Shelter Data" --> P4
+    P4 -- "Success Metrics" --> S

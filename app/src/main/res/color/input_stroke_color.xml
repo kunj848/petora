@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Focused State: Green -->
+    <item android:color="@color/accent_green" android:state_focused="true" />
+    <!-- Enabled State: Light Gray -->
+    <item android:color="@color/border_light" android:state_enabled="true" />
+    <!-- Disabled State: Lighter Gray -->
+    <item android:color="@color/gray_300" android:state_enabled="false" />
+    <!-- Default -->
+    <item android:color="@color/border_light" />
+</selector>

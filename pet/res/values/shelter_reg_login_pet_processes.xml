@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SHELTER REGISTRATION, LOGIN & ADD PET DFD LEVEL 1 -->
+    <!-- Processes Configuration -->
+
+    <!-- ============ REGISTRATION PROCESSES ============ -->
+
+    <!-- P1: Shelter Registration -->
+    <item name="process_p1_reg" type="id"/>
+    <string name="process_p1_id">P1</string>
+    <string name="process_p1_name">Shelter Registration</string>
+    <string name="process_p1_description">Collect and submit shelter registration information</string>
+    <string name="process_p1_type">Data Collection Process</string>
+    <string name="process_p1_color">#9C27B0</string>
+
+    <string-array name="process_p1_inputs">
+        <item>Shelter name</item>
+        <item>Email address</item>
+        <item>Password</item>
+        <item>Phone number</item>
+        <item>Address</item>
+        <item>License information</item>
+    </string-array>
+
+    <string-array name="process_p1_outputs">
+        <item>Registration data package</item>
+        <item>Form submission status</item>
+    </string-array>
+
+    <string-array name="process_p1_datastores">
+        <item>DS4 - Audit Logs (Log registration attempt)</item>
+    </string-array>
+
+    <!-- P2: Validate Registration Data -->
+    <item name="process_p2_val" type="id"/>
+    <string name="process_p2_id">P2</string>
+    <string name="process_p2_name">Validate Registration Data</string>
+    <string name="process_p2_description">Validate all registration fields and check for existing accounts</string>
+    <string name="process_p2_type">Validation Process</string>
+    <string name="process_p2_color">#FF6B6B</string>
+
+    <string-array name="process_p2_validation_rules">
+        <item>Email format validation</item>
+        <item>Password strength validation (min 8 chars, special chars)</item>
+        <item>Phone number format validation</item>
+        <item>Check if email already exists in DS1</item>
+        <item>License information validation</item>
+        <item>All required fields present</item>
+    </string-array>
+
+    <string-array name="process_p2_datastores">
+        <item>DS1 - Shelter Accounts (Check for existing email)</item>
+    </string-array>
+
+    <!-- P3: Send Verification Email -->
+    <item name="process_p3_email" type="id"/>
+    <string name="process_p3_id">P3</string>
+    <string name="process_p3_name">Send Verification Email</string>
+    <string name="process_p3_description">Generate verification code and send email to shelter</string>
+    <string name="process_p3_type">Notification Process</string>
+    <string name="process_p3_color">#4ECDC4</string>
+
+    <string-array name="process_p3_steps">
+        <item>Generate random 6-digit verification code</item>
+        <item>Generate verification link with code</item>
+        <item>Create email template</item>
+        <item>Send to E3 (Email Service)</item>
+        <item>Store code in DS2</item>
+        <item>Set code expiry (10 minutes)</item>
+    </string-array>
+
+    <string-array name="process_p3_datastores">
+        <item>DS2 - Verification Codes (Store code + expiry)</item>
+    </string-array>
+
+    <!-- P4: Verify Email -->
+    <item name="process_p4_verify" type="id"/>
+    <string name="process_p4_id">P4</string>
+    <string name="process_p4_name">Verify Email</string>
+    <string name="process_p4_description">Verify that shelter clicked email link and code is valid</string>
+    <string name="process_p4_type">Verification Process</string>
+    <string name="process_p4_color">#95E1D3</string>
+
+    <string-array name="process_p4_steps">
+        <item>Receive verification code from email link</item>
+        <item>Query DS2 for matching code</item>
+        <item>Check code expiry time</item>
+        <item>If valid, mark as verified</item>
+        <item>If invalid, return error</item>
+        <item>Delete used code from DS2</item>
+    </string-array>
+
+    <string-array name="process_p4_datastores">
+        <item>DS2 - Verification Codes (Check and delete)</item>
+    </string-array>
+
+    <!-- P5: Create Shelter Account -->
+    <item name="process_p5_create" type="id"/>
+    <string name="process_p5_id">P5</string>
+    <string name="process_p5_name">Create Shelter Account</string>
+    <string name="process_p5_description">Create verified shelter account in system and Firebase</string>
+    <string name="process_p5_type">Account Creation Process</string>
+    <string name="process_p5_color">#F38181</string>
+
+    <string-array name="process_p5_steps">
+        <item>Generate unique Shelter ID (UUID)</item>
+        <item>Hash password securely</item>
+        <item>Create Firebase Auth account</item>
+        <item>Store account in DS1</item>
+        <item>Create initial dashboard</item>
+        <item>Send welcome email</item>
+        <item>Return success confirmation</item>
+    </string-array>
+
+    <string-array name="process_p5_datastores">
+        <item>DS1 - Shelter Accounts (Save new account)</item>
+        <item>DS4 - Audit Logs (Log account creation)</item>
+    </string-array>
+
+    <!-- ============ LOGIN PROCESSES ============ -->
+
+    <!-- P6: Shelter Login -->
+    <item name="process_p6_login" type="id"/>
+    <string name="process_p6_id">P6</string>
+    <string name="process_p6_name">Shelter Login</string>
+    <string name="process_p6_description">Receive and submit login credentials</string>
+    <string name="process_p6_type">Authentication Process</string>
+    <string name="process_p6_color">#AA96DA</string>
+
+    <string-array name="process_p6_inputs">
+        <item>Email address</item>
+        <item>Password</item>
+    </string-array>
+
+    <string-array name="process_p6_outputs">
+        <item>Authentication request</item>
+    </string-array>
+
+    <string-array name="process_p6_datastores">
+        <item>DS4 - Audit Logs (Log login attempt)</item>
+    </string-array>
+
+    <!-- P7: Verify Credentials -->
+    <item name="process_p7_verify_creds" type="id"/>
+    <string name="process_p7_id">P7</string>
+    <string name="process_p7_name">Verify Credentials</string>
+    <string name="process_p7_description">Verify email and password against stored credentials</string>
+    <string name="process_p7_type">Authentication Process</string>
+    <string name="process_p7_color">#FFAB91</string>
+
+    <string-array name="process_p7_steps">
+        <item>Query DS1 for shelter by email</item>
+        <item>Compare password hash</item>
+        <item>If valid, generate session token</item>
+        <item>If invalid, increment failed attempts</item>
+        <item>Lock account after 5 failed attempts</item>
+        <item>Store token in DS3</item>
+        <item>Set token expiry (24 hours)</item>
+    </string-array>
+
+    <string-array name="process_p7_datastores">
+        <item>DS1 - Shelter Accounts (Verify credentials)</item>
+        <item>DS3 - Session Tokens (Store new token)</item>
+        <item>DS4 - Audit Logs (Log login attempt)</item>
+    </string-array>
+
+    <!-- P8: Show Dashboard -->
+    <item name="process_p8_dashboard" type="id"/>
+    <string name="process_p8_id">P8</string>
+    <string name="process_p8_name">Show Dashboard</string>
+    <string name="process_p8_description">Display main dashboard menu to logged-in shelter</string>
+    <string name="process_p8_type">Display Process</string>
+    <string name="process_p8_color">#B39DDB</string>
+
+    <string-array name="process_p8_menu_options">
+        <item>Manage Pets (Add/Edit/Delete)</item>
+        <item>View Adoption Requests</item>
+        <item>Medical Records</item>
+        <item>Statistics</item>
+        <item>Account Settings</item>
+        <item>Logout</item>
+    </string-array>
+
+    <!-- ============ ADD PET PROCESSES ============ -->
+
+    <!-- P9: Add New Pet (Main Process) -->
+    <item name="process_p9_add_pet" type="id"/>
+    <string name="process_p9_id">P9</string>
+    <string name="process_p9_name">Add New Pet</string>
+    <string name="process_p9_description">Complete pet addition workflow</string>
+    <string name="process_p9_type">Data Entry Process</string>
+    <string name="process_p9_color">#81C784</string>
+
+    <string-array name="process_p9_inputs">
+        <item>Pet name</item>
+        <item>Breed</item>
+        <item>Age (years)</item>
+        <item>Size (Small/Medium/Large)</item>
+        <item>Gender (Male/Female)</item>
+        <item>Color</item>
+        <item>Medical status</item>
+        <item>Pet images (photo upload)</item>
+        <item>Description/Notes</item>
+    </string-array>
+
+    <string-array name="process_p9_outputs">
+        <item>Pet added confirmation</item>
+        <item>Pet ID</item>
+        <item>Success message</item>
+    </string-array>
+
+    <string-array name="process_p9_datastores">
+        <item>DS4 - Audit Logs (Log pet addition)</item>
+    </string-array>
+
+    <!-- P10: Validate Pet Data -->
+    <item name="process_p10_val_pet" type="id"/>
+    <string name="process_p10_id">P10</string>
+    <string name="process_p10_name">Validate Pet Data</string>
+    <string name="process_p10_description">Validate all pet information fields</string>
+    <string name="process_p10_type">Validation Process</string>
+    <string name="process_p10_color">#64B5F6</string>
+
+    <string-array name="process_p10_validation_rules">
+        <item>Pet name not empty</item>
+        <item>Breed selected from list</item>
+        <item>Age is numeric and positive</item>
+        <item>Size is valid enum (Small/Medium/Large)</item>
+        <item>Gender is valid (Male/Female)</item>
+        <item>At least one image uploaded</item>
+        <item>Image format validation (JPG/PNG)</item>
+        <item>Image size &lt; 5MB</item>
+        <item>Medical status filled</item>
+    </string-array>
+
+    <!-- P11: Save Pet to Database -->
+    <item name="process_p11_save_pet" type="id"/>
+    <string name="process_p11_id">P11</string>
+    <string name="process_p11_name">Save Pet to Database</string>
+    <string name="process_p11_description">Upload images and store pet information in database</string>
+    <string name="process_p11_type">Data Storage Process</string>
+    <string name="process_p11_color">#FFB74D</string>
+
+    <string-array name="process_p11_steps">
+        <item>Generate unique Pet ID (UUID)</item>
+        <item>Upload images to Firebase Storage</item>
+        <item>Get image URLs</item>
+        <item>Create pet record with all data</item>
+        <item>Set initial status to AVAILABLE</item>
+        <item>Store in DS1 (Pets Collection)</item>
+        <item>Create medical record in DS1 if needed</item>
+        <item>Return Pet ID and confirmation</item>
+    </string-array>
+
+    <string-array name="process_p11_datastores">
+        <item>DS1 - Pets Collection (Store pet data)</item>
+        <item>DS4 - Audit Logs (Log pet creation)</item>
+    </string-array>
+
+    <!-- Process Summary -->
+    <integer name="total_processes_main">11</integer>
+    <integer name="registration_processes">5</integer>
+    <integer name="login_processes">3</integer>
+    <integer name="pet_management_processes">3</integer>
+
+    <string-array name="all_processes_list">
+        <item>P1 - Shelter Registration</item>
+        <item>P2 - Validate Registration Data</item>
+        <item>P3 - Send Verification Email</item>
+        <item>P4 - Verify Email</item>
+        <item>P5 - Create Shelter Account</item>
+        <item>P6 - Shelter Login</item>
+        <item>P7 - Verify Credentials</item>
+        <item>P8 - Show Dashboard</item>
+        <item>P9 - Add New Pet</item>
+        <item>P10 - Validate Pet Data</item>
+        <item>P11 - Save Pet to Database</item>
+    </string-array>
+
+</resources>
+

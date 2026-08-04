@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         UNIFIED PREMIUM COLOR SYSTEM - CONSOLIDATED & OPTIMIZED
+         ============================================================ -->
+
+    <!-- ================== BRANDING COLORS (New Light Theme) ================== -->
+    <color name="brand_primary">#00BFA6</color>
+    <color name="brand_secondary">#7C4DFF</color>
+    <color name="brand_accent">#2979FF</color>
+    <color name="brand_bg">#F8FAFC</color>
+    <color name="brand_card">#FFFFFF</color>
+    <color name="brand_text_primary">#1A1A1A</color>
+    <color name="brand_text_secondary">#6B7280</color>
+    <color name="brand_border">#E5E7EB</color>
+    <color name="brand_error">#FF5252</color>
+
+    <!-- ================== PRIMARY COLORS (Green Theme - Legacy/Client) ================== -->
+    <color name="premium_primary">#22C55E</color>
+    <color name="premium_primary_dark">#16A34A</color>
+    <color name="premium_primary_light">#86EFAC</color>
+    <color name="premium_primary_faded">#DCFCE7</color>
+
+    <!-- Modern Green for Primary Actions -->
+    <color name="accent_green">#22C55E</color>
+    <color name="accent_green_dark">#16A34A</color>
+    <color name="accent_green_light">#86EFAC</color>
+
+    <!-- ================== SECONDARY ACCENT COLORS ================== -->
+    <!-- Yellow/Amber for Highlights -->
+    <color name="accent_yellow">#F59E0B</color>
+    <color name="accent_yellow_dark">#D97706</color>
+    <color name="accent_yellow_light">#FCD34D</color>
+
+    <!-- Blue for Secondary Actions -->
+    <color name="accent_blue">#3B82F6</color>
+    <color name="accent_blue_dark">#1D4ED8</color>
+    <color name="accent_blue_light">#60A5FA</color>
+
+    <!-- Purple for Special Actions -->
+    <color name="premium_accent_purple">#A855F7</color>
+
+    <!-- Premium Yellow/Amber Variants -->
+    <color name="premium_accent_yellow">#F59E0B</color>
+    <color name="premium_accent_yellow_dark">#D97706</color>
+    <color name="premium_accent_yellow_light">#FCD34D</color>
+
+    <!-- ================== NEUTRAL COLORS - LIGHT MODE ================== -->
+    <!-- Background -->
+    <color name="premium_bg_light">#F8FAFC</color>
+    <color name="bg_light">@color/premium_bg_light</color>
+    <color name="bg_page">@color/premium_bg_light</color>
+
+    <!-- Surface -->
+    <color name="premium_surface_light">#FFFFFF</color>
+    <color name="bg_surface">@color/premium_surface_light</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Elevated Surface -->
+    <color name="premium_surface_elevated">#F1F5F9</color>
+
+    <!-- Borders & Dividers -->
+    <color name="premium_border_light">#E2E8F0</color>
+    <color name="border_light">@color/premium_border_light</color>
+    <color name="premium_divider_light">#CBD5E1</color>
+    <color name="divider">@color/premium_divider_light</color>
+
+    <!-- ================== TEXT COLORS - LIGHT MODE ================== -->
+    <color name="premium_text_primary">#0F172A</color>
+    <color name="text_primary">@color/premium_text_primary</color>
+    <color name="text_dark">@color/premium_text_primary</color>
+
+    <color name="premium_text_secondary">#475569</color>
+    <color name="text_secondary">@color/premium_text_secondary</color>
+    <color name="text_light">@color/premium_text_secondary</color>
+
+    <color name="premium_text_tertiary">#94A3B8</color>
+    <color name="text_tertiary">@color/premium_text_tertiary</color>
+
+    <color name="premium_text_hint">#CBD5E1</color>
+    <color name="text_hint">@color/premium_text_hint</color>
+
+    <color name="text_white">#FFFFFF</color>
+
+    <!-- ================== STATUS COLORS ================== -->
+    <color name="premium_status_success">#22C55E</color>
+    <color name="status_approved">@color/premium_status_success</color>
+    <color name="success">@color/premium_status_success</color>
+    <color name="green">@color/premium_status_success</color>
+
+    <color name="premium_status_pending">#F59E0B</color>
+    <color name="status_pending">@color/premium_status_pending</color>
+    <color name="warning">@color/premium_status_pending</color>
+
+    <color name="premium_status_error">#EF4444</color>
+    <color name="status_rejected">@color/premium_status_error</color>
+    <color name="error">@color/premium_status_error</color>
+    <color name="red">@color/premium_status_error</color>
+
+    <color name="premium_status_info">#3B82F6</color>
+    <color name="status_info">@color/premium_status_info</color>
+    <color name="info">@color/premium_status_info</color>
+
+    <!-- ================== GLASS MORPHISM COLORS ================== -->
+    <color name="premium_glass_light">#FFFFFF0D</color>
+    <color name="premium_glass_border">#FFFFFF1A</color>
+    <color name="premium_glass_overlay">#00000026</color>
+
+    <!-- ================== NEUMORPHISM SHADOWS ================== -->
+    <color name="premium_shadow_light">#00000008</color>
+    <color name="premium_shadow_medium">#00000012</color>
+    <color name="card_elevation_shadow">@color/premium_shadow_medium</color>
+
+    <!-- ================== BUTTON COLORS ================== -->
+    <color name="btn_primary">@color/premium_primary</color>
+    <color name="btn_primary_dark">@color/premium_primary_dark</color>
+    <color name="btn_primary_light">@color/premium_primary_light</color>
+
+    <color name="btn_secondary">@color/accent_blue</color>
+    <color name="btn_secondary_dark">@color/accent_blue_dark</color>
+    <color name="btn_secondary_light">@color/accent_blue_light</color>
+
+    <color name="btn_accent">@color/accent_yellow</color>
+    <color name="btn_accent_dark">@color/accent_yellow_dark</color>
+
+
+    <!-- ================== TOOLBAR COLORS ================== -->
+    <color name="toolbar_bg">@color/premium_primary</color>
+    <color name="toolbar_text">@color/white</color>
+
+    <!-- ================== CARD COLORS ================== -->
+    <color name="card_bg">@color/premium_surface_light</color>
+    <color name="grad_card_start">@color/white</color>
+    <color name="grad_card_end">@color/premium_bg_light</color>
+
+    <!-- ================== BOTTOM NAVIGATION ================== -->
+    <color name="bottom_nav_bg">@color/white</color>
+    <color name="bottom_nav_icon_active">@color/premium_primary</color>
+    <color name="bottom_nav_icon_inactive">#94A3B8</color>
+    <color name="bottom_nav_text_color">@color/bottom_nav_icon_inactive</color>
+
+    <!-- ================== STROKES & BORDERS ================== -->
+    <color name="stroke_light">@color/premium_surface_elevated</color>
+    <color name="stroke_normal">@color/premium_border_light</color>
+    <color name="border_medium">#D1D5DB</color>
+    <color name="border_dark">#9CA3AF</color>
+    <color name="border_focus">@color/premium_primary</color>
+
+    <!-- ================== OVERLAY & EFFECTS ================== -->
+    <color name="ripple_color">@color/premium_primary</color>
+    <color name="surface_overlay">#FFFFFF14</color>
+    <color name="bg_overlay">#00000033</color>
+
+    <!-- ================== GRAYSCALE PALETTE ================== -->
+    <color name="black">#000000</color>
+    <color name="gray_50">@color/premium_bg_light</color>
+    <color name="gray_100">@color/premium_surface_elevated</color>
+    <color name="gray_200">@color/premium_border_light</color>
+    <color name="gray_300">#D1D5DB</color>
+    <color name="gray_400">#9CA3AF</color>
+    <color name="gray_500">#6B7280</color>
+    <color name="gray_600">#4B5563</color>
+    <color name="gray_700">#374151</color>
+    <color name="gray_800">#1F2937</color>
+    <color name="gray_900">@color/premium_text_primary</color>
+
+    <!-- ================== LEGACY SUPPORT & ALIASES (Backward Compatibility) ================== -->
+    <color name="primary_brown">@color/premium_primary</color>
+    <color name="primary_brown_dark">@color/premium_primary_dark</color>
+    <color name="primary_brown_light">@color/premium_primary_light</color>
+
+    <color name="primary_orange">@color/premium_primary</color>
+    <color name="primary_orange_dark">@color/premium_primary_dark</color>
+    <color name="primary_pink">@color/accent_blue</color>
+    <color name="primary_light">@color/accent_yellow_light</color>
+
+    <color name="colorPrimary">@color/premium_primary</color>
+    <color name="primary">@color/premium_primary</color>
+    <color name="primary_variant">@color/premium_primary_dark</color>
+
+    <color name="colorInactive">@color/bottom_nav_icon_inactive</color>
+    <color name="colorAccent">@color/accent_blue</color>
+
+    <color name="darkgreen">@color/accent_green_dark</color>
+    <color name="blue">@color/accent_blue</color>
+    <color name="darkBlue">@color/accent_blue_dark</color>
+
+    <color name="primaryColor">@color/premium_primary</color>
+    <color name="primaryLight">@color/premium_primary_light</color>
+    <color name="accentColor">@color/accent_yellow</color>
+
+    <color name="dashboard_bg">@color/premium_bg_light</color>
+    <color name="cardBg">@color/card_bg</color>
+
+    <color name="textPrimary">@color/premium_text_primary</color>
+    <color name="textSecondary">@color/premium_text_secondary</color>
+    <color name="light_gray">@color/premium_border_light</color>
+    <color name="bottom_nav_icon_tint">@color/bottom_nav_icon_inactive</color>
+
+    <!-- Splash Theme -->
+    <color name="splash_gradient_start">@color/premium_primary</color>
+    <color name="splash_gradient_end">@color/premium_primary_dark</color>
+    <color name="splash_text_color">@color/white</color>
+
+</resources>

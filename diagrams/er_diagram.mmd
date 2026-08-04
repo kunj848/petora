@@ -1,0 +1,76 @@
+erDiagram
+    USERS ||--o{ SHELTERS : "manages"
+    USERS ||--o{ ADOPTION_REQUESTS : "makes"
+    USERS ||--o{ PET_FOOD_LOGS : "logs"
+    USERS ||--o{ CONTACT_PERSONNEL : "notifies"
+    SHELTERS ||--o{ PETS : "houses"
+    PETS ||--o{ ADOPTION_REQUESTS : "associated with"
+    PETS ||--o{ PET_FOOD_LOGS : "monitored"
+    SHELTERS ||--o{ PET_FOOD_LOGS : "records"
+
+    USERS {
+        int user_id PK
+        varchar first_name
+        varchar last_name
+        varchar email "UNIQUE"
+        varchar password_hash
+        timestamp created_at
+        enum user_type "Adopter|Shelter_Staff|Admin"
+    }
+
+    PETS {
+        int pet_id PK
+        int shelter_id FK
+        varchar name
+        enum species "Dog|Cat|Bird|Other"
+        varchar breed
+        int age_months
+        enum gender "Male|Female"
+        boolean is_vaccinated
+        boolean is_neutered
+        text description
+        timestamp added_at
+        enum adoption_status "Available|Adopted|Pending"
+    }
+
+    SHELTERS {
+        int shelter_id PK
+        int user_id FK
+        varchar shelter_name
+        varchar address
+        varchar city
+        varchar state
+        varchar phone
+        timestamp registered_at
+    }
+
+    ADOPTION_REQUESTS {
+        int request_id PK
+        int user_id FK
+        int pet_id FK
+        timestamp application_date
+        enum request_status "Submitted|Reviewed|Approved|Rejected"
+        text message_from_adopter
+        timestamp updated_at
+    }
+
+    PET_FOOD_LOGS {
+        string petId FK
+        string shelterId FK
+        string userEmail FK
+        string petName
+        string foodType "Breakfast|Lunch|Dinner"
+        string description
+        string petImageUrl
+        number createdAt
+        timestamp timestamp
+    }
+
+    CONTACT_PERSONNEL {
+        string name
+        string email
+        string contact
+        string role
+        string createdBy FK
+        datetime timestamp
+    }

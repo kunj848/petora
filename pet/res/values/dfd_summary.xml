@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DFD Level 1 - Shelter Management System Summary Configuration -->
+
+    <!-- Project Information -->
+    <string name="dfd_project_name">Pet Shelter Management System</string>
+    <string name="dfd_project_version">1.0</string>
+    <string name="dfd_project_date">2026-03-26</string>
+    <string name="dfd_title">Data Flow Diagram - Level 1</string>
+    <string name="dfd_system_name">Shelter Operations &amp; Management</string>
+
+    <!-- DFD Overview -->
+    <string name="dfd_description">Complete Level 1 DFD showing all processes, entities, data stores, and flows for Pet Shelter Management System</string>
+    <string name="dfd_format">Proper DFD Standard (circles for processes, parallel lines for data stores)</string>
+    <string name="dfd_level">Level 1 - Detailed Processes</string>
+
+    <!-- Component Counts -->
+    <integer name="dfd_total_entities">3</integer>
+    <integer name="dfd_total_processes_main">6</integer>
+    <integer name="dfd_total_processes_sub">8</integer>
+    <integer name="dfd_total_processes_all">14</integer>
+    <integer name="dfd_total_datastores">4</integer>
+    <integer name="dfd_total_dataflows">6</integer>
+    <integer name="dfd_total_elements">33</integer>
+
+    <!-- External Entities Summary -->
+    <string-array name="dfd_entities_list">
+        <item>E1 - Shelter Admin (Green circle)</item>
+        <item>E2 - Adopter (Blue circle)</item>
+        <item>E3 - Firebase Cloud Messaging (Orange circle)</item>
+    </string-array>
+
+    <!-- Processes Summary -->
+    <string-array name="dfd_processes_main">
+        <item>P0 - Authentication (Purple circle)</item>
+        <item>P1 - Manage Pets (Red circle)</item>
+        <item>P2 - Review Adoptions (Teal circle)</item>
+        <item>P3 - Send Notifications (Light teal circle)</item>
+        <item>P4 - Medical Records (Pink circle)</item>
+        <item>P5 - Statistics (Purple circle)</item>
+    </string-array>
+
+    <!-- Sub-processes Summary -->
+    <string-array name="dfd_processes_sub">
+        <item>P1.1 - Add New Pet</item>
+        <item>P1.2 - Edit Pet</item>
+        <item>P1.3 - Delete/Archive Pet</item>
+        <item>P2.1 - View Pending Requests</item>
+        <item>P2.2 - Review Details</item>
+        <item>P2.3 - Make Decision</item>
+        <item>P2.4 - Approve Adoption</item>
+        <item>P2.5 - Reject Adoption</item>
+    </string-array>
+
+    <!-- Data Stores Summary -->
+    <string-array name="dfd_datastores_list">
+        <item>DS1 - Pets Collection (/pets/{petId})</item>
+        <item>DS2 - Adoption Requests (/adoptionRequests/{requestId})</item>
+        <item>DS3 - Adopters/Users (/users/{userId})</item>
+        <item>DS4 - Medical Records (/medicalRecords/{recordId})</item>
+    </string-array>
+
+    <!-- Data Flows Summary -->
+    <string-array name="dfd_dataflows_list">
+        <item>FLOW_AUTH - Admin Authentication</item>
+        <item>FLOW_PET_MGMT - Pet Management</item>
+        <item>FLOW_ADOPTION_REVIEW - Adoption Review</item>
+        <item>FLOW_NOTIFICATIONS - Notifications</item>
+        <item>FLOW_MEDICAL - Medical Records Access</item>
+        <item>FLOW_STATISTICS - Statistics Dashboard</item>
+    </string-array>
+
+    <!-- Color Scheme -->
+    <string-array name="dfd_color_scheme">
+        <item>#4CAF50 - Green (E1: Admin)</item>
+        <item>#2196F3 - Blue (E2: Adopter)</item>
+        <item>#FF9800 - Orange (E3: FCM)</item>
+        <item>#9C27B0 - Purple (P0: Auth)</item>
+        <item>#FF6B6B - Red (P1: Pets)</item>
+        <item>#4ECDC4 - Teal (P2: Adoptions)</item>
+        <item>#95E1D3 - Light Teal (P3: Notifications)</item>
+        <item>#F38181 - Pink (P4: Medical)</item>
+        <item>#AA96DA - Purple (P5: Statistics)</item>
+        <item>#E8F5E9 - Light Green (DS1)</item>
+        <item>#E3F2FD - Light Blue (DS2)</item>
+        <item>#F3E5F5 - Light Purple (DS3)</item>
+        <item>#FFF3E0 - Light Orange (DS4)</item>
+    </string-array>
+
+    <!-- Resource Files -->
+    <string-array name="dfd_resource_files">
+        <item>res/values/dfd_entities.xml - External entities configuration</item>
+        <item>res/values/dfd_processes.xml - Processes configuration</item>
+        <item>res/values/dfd_datastores.xml - Data stores configuration</item>
+        <item>res/values/dfd_dataflows.xml - Data flows configuration</item>
+        <item>res/values/dfd_summary.xml - Summary configuration (this file)</item>
+    </string-array>
+
+    <!-- System Boundary -->
+    <string name="system_boundary_type">Dashed Rectangle</string>
+    <string name="system_boundary_content">Contains all processes and data stores</string>
+    <string name="system_boundary_external">Entities shown outside boundary</string>
+
+    <!-- DFD Standards Applied -->
+    <string-array name="dfd_standards">
+        <item>✓ Proper DFD symbols (circles for processes, parallel lines for data stores)</item>
+        <item>✓ System boundary clearly marked (dashed rectangle)</item>
+        <item>✓ All data flows labeled with direction</item>
+        <item>✓ Entities outside system boundary</item>
+        <item>✓ Processes and stores inside boundary</item>
+        <item>✓ No entity-to-entity flows (must go through process)</item>
+        <item>✓ Hierarchical process numbering (P0, P1, P1.1, etc.)</item>
+        <item>✓ Every process has inputs and outputs</item>
+        <item>✓ Data stores show persistence layer</item>
+        <item>✓ Color-coded for clarity</item>
+    </string-array>
+
+    <!-- Usage Instructions -->
+    <string-array name="dfd_usage_instructions">
+        <item>Access resource strings in Android code: getString(R.string.dfd_project_name)</item>
+        <item>Access resource arrays in Android code: getStringArray(R.array.dfd_entities_list)</item>
+        <item>Use for documentation generation</item>
+        <item>Reference in implementation planning</item>
+        <item>Use colors for UI components</item>
+        <item>Reference process IDs for mapping</item>
+    </string-array>
+
+    <!-- Database Schema Reference -->
+    <string name="firestore_location">Firebase Firestore Database</string>
+    <string-array name="firestore_collections">
+        <item>/pets/{petId} - Pet information</item>
+        <item>/adoptionRequests/{requestId} - Adoption requests</item>
+        <item>/users/{userId} - User profiles</item>
+        <item>/medicalRecords/{recordId} - Medical history</item>
+    </string-array>
+
+    <!-- API Endpoints Reference -->
+    <string-array name="api_endpoints">
+        <item>POST /auth/login - Admin authentication (P0)</item>
+        <item>POST /pets - Add pet (P1.1)</item>
+        <item>PUT /pets/{id} - Edit pet (P1.2)</item>
+        <item>DELETE /pets/{id} - Delete pet (P1.3)</item>
+        <item>GET /adoptionRequests - View pending (P2.1)</item>
+        <item>GET /adoptionRequests/{id} - Review details (P2.2)</item>
+        <item>PUT /adoptionRequests/{id}/approve - Approve (P2.4)</item>
+        <item>PUT /adoptionRequests/{id}/reject - Reject (P2.5)</item>
+        <item>POST /notifications/send - Send notification (P3)</item>
+        <item>GET /medicalRecords/{petId} - Medical history (P4)</item>
+        <item>GET /statistics - Dashboard stats (P5)</item>
+    </string-array>
+
+    <!-- Validation Checklist -->
+    <string-array name="validation_checklist">
+        <item>✓ 3 external entities documented (E1, E2, E3)</item>
+        <item>✓ 6 main processes documented (P0-P5)</item>
+        <item>✓ 8 sub-processes documented (P1.1-P1.3, P2.1-P2.5)</item>
+        <item>✓ 4 data stores documented (DS1-DS4)</item>
+        <item>✓ 6 critical data flows documented</item>
+        <item>✓ System boundary marked</item>
+        <item>✓ All components color-coded</item>
+        <item>✓ All inputs/outputs specified</item>
+        <item>✓ All data stores referenced</item>
+        <item>✓ Proper DFD format used</item>
+        <item>✓ Documentation complete</item>
+        <item>✓ Resource files created</item>
+    </string-array>
+
+    <!-- Implementation Status -->
+    <string name="implementation_status">COMPLETE</string>
+    <string name="resource_files_status">CREATED</string>
+    <string name="dfd_diagram_status">READY</string>
+    <string name="documentation_status">COMPLETE</string>
+
+    <!-- Version Information -->
+    <string name="dfd_version">1.0</string>
+    <string name="resource_version">1.0</string>
+    <string name="last_updated">2026-03-26</string>
+
+</resources>
+

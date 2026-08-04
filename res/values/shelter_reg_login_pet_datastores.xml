@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SHELTER REGISTRATION, LOGIN & ADD PET DFD LEVEL 1 -->
+    <!-- Data Stores Configuration -->
+
+    <!-- DS1: Shelter Accounts Collection -->
+    <item name="datastore_ds1_accounts" type="id"/>
+    <string name="datastore_ds1_id">DS1</string>
+    <string name="datastore_ds1_name">Shelter Accounts</string>
+    <string name="datastore_ds1_path">/shelters/{shelterId}</string>
+    <string name="datastore_ds1_type">Firestore Collection</string>
+    <string name="datastore_ds1_description">Store all shelter account information and credentials</string>
+
+    <string-array name="datastore_ds1_fields">
+        <item>shelter_id (UUID) - Primary Key</item>
+        <item>email (string) - Unique, indexed</item>
+        <item>password_hash (string) - Encrypted</item>
+        <item>shelter_name (string)</item>
+        <item>phone (string)</item>
+        <item>address (string)</item>
+        <item>city (string)</item>
+        <item>state (string)</item>
+        <item>zipcode (string)</item>
+        <item>license_number (string)</item>
+        <item>license_expiry (date)</item>
+        <item>account_status (enum) - ACTIVE, INACTIVE, SUSPENDED</item>
+        <item>email_verified (boolean)</item>
+        <item>verified_at (timestamp)</item>
+        <item>registration_date (timestamp)</item>
+        <item>last_login (timestamp)</item>
+        <item>failed_login_attempts (number)</item>
+        <item>account_locked_until (timestamp)</item>
+    </string-array>
+
+    <string-array name="datastore_ds1_indexes">
+        <item>email (Ascending, Unique)</item>
+        <item>account_status (Ascending)</item>
+        <item>registration_date (Descending)</item>
+    </string-array>
+
+    <string-array name="datastore_ds1_access">
+        <item>P2 - Read (Check existing email)</item>
+        <item>P5 - Write (Create new account)</item>
+        <item>P7 - Read (Verify credentials on login)</item>
+        <item>P11 - Read (Link pet to shelter)</item>
+    </string-array>
+
+    <!-- DS2: Verification Codes Collection -->
+    <item name="datastore_ds2_verify" type="id"/>
+    <string name="datastore_ds2_id">DS2</string>
+    <string name="datastore_ds2_name">Verification Codes</string>
+    <string name="datastore_ds2_path">/verificationCodes/{codeId}</string>
+    <string name="datastore_ds2_type">Firestore Collection</string>
+    <string name="datastore_ds2_description">Store email verification codes for registration</string>
+
+    <string-array name="datastore_ds2_fields">
+        <item>code_id (UUID) - Primary Key</item>
+        <item>email (string) - Foreign Key</item>
+        <item>verification_code (string) - 6-digit code</item>
+        <item>code_type (enum) - EMAIL_VERIFICATION, PASSWORD_RESET</item>
+        <item>created_at (timestamp)</item>
+        <item>expires_at (timestamp) - 10 minutes from creation</item>
+        <item>used (boolean)</item>
+        <item>used_at (timestamp)</item>
+        <item>verification_attempts (number)</item>
+    </string-array>
+
+    <string-array name="datastore_ds2_indexes">
+        <item>email (Ascending)</item>
+        <item>expires_at (Ascending)</item>
+    </string-array>
+
+    <string-array name="datastore_ds2_access">
+        <item>P3 - Write (Store verification code)</item>
+        <item>P4 - Read/Write (Verify code, mark as used)</item>
+    </string-array>
+
+    <!-- DS3: Session Tokens Collection -->
+    <item name="datastore_ds3_tokens" type="id"/>
+    <string name="datastore_ds3_id">DS3</string>
+    <string name="datastore_ds3_name">Session Tokens</string>
+    <string name="datastore_ds3_path">/sessions/{tokenId}</string>
+    <string name="datastore_ds3_type">Firestore Collection</string>
+    <string name="datastore_ds3_description">Store active session tokens after successful login</string>
+
+    <string-array name="datastore_ds3_fields">
+        <item>token_id (UUID) - Primary Key</item>
+        <item>shelter_id (string) - Foreign Key to DS1</item>
+        <item>session_token (string) - Encrypted JWT token</item>
+        <item>created_at (timestamp)</item>
+        <item>expires_at (timestamp) - 24 hours from creation</item>
+        <item>ip_address (string)</item>
+        <item>device_info (string)</item>
+        <item>is_active (boolean)</item>
+        <item>logged_out_at (timestamp)</item>
+    </string-array>
+
+    <string-array name="datastore_ds3_indexes">
+        <item>shelter_id (Ascending)</item>
+        <item>expires_at (Ascending)</item>
+    </string-array>
+
+    <string-array name="datastore_ds3_access">
+        <item>P7 - Write (Create session on login)</item>
+        <item>P8 - Read (Validate session for dashboard)</item>
+    </string-array>
+
+    <!-- DS4: Audit Logs Collection -->
+    <item name="datastore_ds4_logs" type="id"/>
+    <string name="datastore_ds4_id">DS4</string>
+    <string name="datastore_ds4_name">Audit Logs</string>
+    <string name="datastore_ds4_path">/auditLogs/{logId}</string>
+    <string name="datastore_ds4_type">Firestore Collection</string>
+    <string name="datastore_ds4_description">Track all system activities for security and compliance</string>
+
+    <string-array name="datastore_ds4_fields">
+        <item>log_id (UUID) - Primary Key</item>
+        <item>shelter_id (string) - Foreign Key (nullable for reg logs)</item>
+        <item>action (enum) - REGISTRATION, LOGIN, LOGOUT, ADD_PET, VERIFY_EMAIL</item>
+        <item>action_status (enum) - SUCCESS, FAILED, PENDING</item>
+        <item>timestamp (timestamp)</item>
+        <item>ip_address (string)</item>
+        <item>user_agent (string)</item>
+        <item>details (string) - Action-specific details</item>
+        <item>error_message (string) - If failed</item>
+    </string-array>
+
+    <string-array name="datastore_ds4_indexes">
+        <item>shelter_id (Ascending)</item>
+        <item>timestamp (Descending)</item>
+        <item>action (Ascending)</item>
+    </string-array>
+
+    <string-array name="datastore_ds4_access">
+        <item>P1 - Write (Log registration attempt)</item>
+        <item>P5 - Write (Log account creation)</item>
+        <item>P6 - Write (Log login attempt)</item>
+        <item>P11 - Write (Log pet addition)</item>
+    </string-array>
+
+    <!-- DS5: Pets Collection (for reference) -->
+    <item name="datastore_ds5_pets" type="id"/>
+    <string name="datastore_ds5_id">DS5</string>
+    <string name="datastore_ds5_name">Pets</string>
+    <string name="datastore_ds5_path">/pets/{petId}</string>
+    <string name="datastore_ds5_type">Firestore Collection</string>
+    <string name="datastore_ds5_description">Store all pet information added by shelters</string>
+
+    <string-array name="datastore_ds5_fields">
+        <item>pet_id (UUID) - Primary Key</item>
+        <item>shelter_id (string) - Foreign Key to DS1</item>
+        <item>name (string)</item>
+        <item>breed (string)</item>
+        <item>age (number) - in years</item>
+        <item>size (enum) - SMALL, MEDIUM, LARGE</item>
+        <item>gender (enum) - MALE, FEMALE</item>
+        <item>color (string)</item>
+        <item>status (enum) - AVAILABLE, ADOPTED, ARCHIVED</item>
+        <item>medical_status (string)</item>
+        <item>images (array) - Image URLs from Firebase Storage</item>
+        <item>description (string)</item>
+        <item>created_at (timestamp)</item>
+        <item>updated_at (timestamp)</item>
+    </string-array>
+
+    <string-array name="datastore_ds5_indexes">
+        <item>shelter_id (Ascending)</item>
+        <item>status (Ascending)</item>
+        <item>created_at (Descending)</item>
+    </string-array>
+
+    <string-array name="datastore_ds5_access">
+        <item>P11 - Write (Save new pet)</item>
+    </string-array>
+
+    <!-- Data Store Relationships -->
+    <string-array name="datastore_relationships">
+        <item>DS1 → DS2: One-to-Many (Shelter to Verification Codes)</item>
+        <item>DS1 → DS3: One-to-Many (Shelter to Session Tokens)</item>
+        <item>DS1 → DS5: One-to-Many (Shelter to Pets)</item>
+        <item>DS2.email → DS1.email: Foreign Key</item>
+        <item>DS3.shelter_id → DS1.shelter_id: Foreign Key</item>
+        <item>DS5.shelter_id → DS1.shelter_id: Foreign Key</item>
+    </string-array>
+
+    <!-- Data Store Summary -->
+    <integer name="total_datastores">5</integer>
+    <integer name="firestore_collections">5</integer>
+    <integer name="total_fields">95</integer>
+    <integer name="total_indexes">12</integer>
+
+    <string-array name="all_datastores_list">
+        <item>DS1 - Shelter Accounts (/shelters/{shelterId})</item>
+        <item>DS2 - Verification Codes (/verificationCodes/{codeId})</item>
+        <item>DS3 - Session Tokens (/sessions/{tokenId})</item>
+        <item>DS4 - Audit Logs (/auditLogs/{logId})</item>
+        <item>DS5 - Pets (/pets/{petId})</item>
+    </string-array>
+
+</resources>
+

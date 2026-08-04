@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SHELTER REGISTRATION, LOGIN & ADD PET - DFD LEVEL 1 SUMMARY -->
+
+    <!-- Project Information -->
+    <string name="dfd_project_name">Pet Shelter Management System</string>
+    <string name="dfd_title">Shelter Registration, Login &amp; Add Pet - DFD Level 1</string>
+    <string name="dfd_version">1.0</string>
+    <string name="dfd_date">2026-03-26</string>
+    <string name="dfd_format">Android Resource XML Files</string>
+    <string name="dfd_level">Level 1 - Detailed Workflows</string>
+
+    <!-- Component Statistics -->
+    <integer name="total_entities">5</integer>
+    <integer name="total_processes">11</integer>
+    <integer name="total_datastores">5</integer>
+    <integer name="total_dataflows">5</integer>
+    <integer name="total_elements">26</integer>
+
+    <!-- Workflows Covered -->
+    <string-array name="workflows_covered">
+        <item>Shelter Registration Workflow (P1-P5)</item>
+        <item>Email Verification Workflow (P3-P4)</item>
+        <item>Shelter Login Workflow (P6-P8)</item>
+        <item>Add Pet Workflow (P9-P11)</item>
+        <item>Failed Login Handling</item>
+        <item>Validation Failure Handling</item>
+        <item>Audit Logging</item>
+        <item>Account Lock Protection</item>
+    </string-array>
+
+    <!-- Entities Overview -->
+    <string-array name="entities_summary">
+        <item>E1 - New Shelter (Registration) - Red (#FF6B6B)</item>
+        <item>E2 - Existing Shelter (Login) - Blue (#2196F3)</item>
+        <item>E3 - Email Service (Verification) - Orange (#FF9800)</item>
+        <item>E4 - Firebase Auth Service - Green (#4CAF50)</item>
+        <item>E5 - Shelter Admin (Add Pet) - Purple (#9C27B0)</item>
+    </string-array>
+
+    <!-- Registration Processes -->
+    <string-array name="registration_processes_summary">
+        <item>P1 - Shelter Registration: Collect registration data</item>
+        <item>P2 - Validate Registration: Validate all fields and check existing emails</item>
+        <item>P3 - Send Verification: Generate code and send email</item>
+        <item>P4 - Verify Email: Check code validity and expiry</item>
+        <item>P5 - Create Account: Save account to DS1 and Firebase</item>
+    </string-array>
+
+    <!-- Login Processes -->
+    <string-array name="login_processes_summary">
+        <item>P6 - Shelter Login: Collect email and password</item>
+        <item>P7 - Verify Credentials: Check against DS1, create session token</item>
+        <item>P8 - Show Dashboard: Display menu with options</item>
+    </string-array>
+
+    <!-- Pet Management Processes -->
+    <string-array name="pet_processes_summary">
+        <item>P9 - Add New Pet: Collect pet information and images</item>
+        <item>P10 - Validate Pet Data: Validate 9 different rules</item>
+        <item>P11 - Save Pet: Upload images and store in DS5</item>
+    </string-array>
+
+    <!-- Data Stores Overview -->
+    <string-array name="datastores_summary">
+        <item>DS1 - Shelter Accounts: 18 fields, 3 indexes</item>
+        <item>DS2 - Verification Codes: 9 fields, 2 indexes</item>
+        <item>DS3 - Session Tokens: 9 fields, 2 indexes</item>
+        <item>DS4 - Audit Logs: 9 fields, 3 indexes</item>
+        <item>DS5 - Pets: 13 fields, 3 indexes</item>
+    </string-array>
+
+    <!-- Data Flows Overview -->
+    <string-array name="dataflows_summary">
+        <item>FLOW_REG - Registration: 13 steps from E1 to account creation</item>
+        <item>FLOW_EMAIL_VERIFY - Email: 5 steps E3 and P4</item>
+        <item>FLOW_LOGIN - Login: 9 steps from E2 to dashboard</item>
+        <item>FLOW_ADD_PET - Pet: 11 steps from E5 to pet saved</item>
+        <item>FLOW_FAILED_LOGIN - Failed: 8 steps for error handling</item>
+    </string-array>
+
+    <!-- Security Features -->
+    <string-array name="security_features">
+        <item>Password hashing and encryption</item>
+        <item>Email verification before account activation</item>
+        <item>Session token-based authentication</item>
+        <item>Account locking after 5 failed login attempts</item>
+        <item>Audit logging for all critical actions</item>
+        <item>Token expiry (24 hours)</item>
+        <item>Verification code expiry (10 minutes)</item>
+        <item>Firebase Auth integration</item>
+    </string-array>
+
+    <!-- Validation Rules -->
+    <string-array name="validation_rules">
+        <item>Registration: Email format, password strength, unique email check</item>
+        <item>Pet Data: Name, breed, age, size, gender, color, images (format, size)</item>
+        <item>Login: Email exists, password matches</item>
+        <item>Email Verification: Code valid, not expired, not already used</item>
+    </string-array>
+
+    <!-- Resource Files Created -->
+    <string-array name="resource_files">
+        <item>shelter_reg_login_pet_entities.xml - External entities (5 entities)</item>
+        <item>shelter_reg_login_pet_processes.xml - Processes (11 processes)</item>
+        <item>shelter_reg_login_pet_datastores.xml - Data stores (5 stores)</item>
+        <item>shelter_reg_login_pet_dataflows.xml - Data flows (5 flows)</item>
+        <item>shelter_reg_login_pet_summary.xml - Summary configuration</item>
+    </string-array>
+
+    <!-- Color Scheme -->
+    <string-array name="color_coding">
+        <item>#FF6B6B - Red: E1 (New Shelter), P2 (Validate), P10 (Validate Pet)</item>
+        <item>#2196F3 - Blue: E2 (Existing Shelter)</item>
+        <item>#FF9800 - Orange: E3 (Email), P3 (Send Email)</item>
+        <item>#4CAF50 - Green: E4 (Firebase Auth)</item>
+        <item>#9C27B0 - Purple: E5 (Admin), P1 (Register)</item>
+        <item>#4ECDC4 - Teal: P3 (Send Email)</item>
+        <item>#95E1D3 - Light Teal: P4 (Verify Email)</item>
+        <item>#F38181 - Pink: P5 (Create Account)</item>
+        <item>#AA96DA - Light Purple: P6 (Login)</item>
+        <item>#FFAB91 - Light Orange: P7 (Verify Creds)</item>
+        <item>#81C784 - Light Green: P9 (Add Pet)</item>
+        <item>#64B5F6 - Light Blue: P10 (Validate Pet)</item>
+        <item>#FFB74D - Yellow: P11 (Save Pet)</item>
+    </string-array>
+
+    <!-- API Endpoints (Reference) -->
+    <string-array name="api_endpoints">
+        <item>POST /auth/register - P1 to P5 Registration</item>
+        <item>POST /auth/verify-email - P4 Email Verification</item>
+        <item>POST /auth/login - P6 to P7 Login</item>
+        <item>POST /auth/logout - Session invalidation</item>
+        <item>GET /dashboard - P8 Show Dashboard</item>
+        <item>POST /pets - P9 to P11 Add Pet</item>
+        <item>PUT /pets/{petId} - Edit Pet</item>
+        <item>GET /pets - List shelter pets</item>
+        <item>GET /audit-logs - View audit logs</item>
+    </string-array>
+
+    <!-- Error Handling Scenarios -->
+    <string-array name="error_scenarios">
+        <item>Invalid email format - P2 validation fails</item>
+        <item>Email already exists - P2 checks DS1</item>
+        <item>Weak password - P2 validation fails</item>
+        <item>Verification code expired - P4 checks DS2</item>
+        <item>Invalid verification code - P4 checks DS2</item>
+        <item>Invalid login credentials - P7 checks DS1</item>
+        <item>Account locked - P7 checks failed attempts</item>
+        <item>Invalid pet data - P10 validation fails</item>
+        <item>Image upload failure - P11 error handling</item>
+    </string-array>
+
+    <!-- Database Operations -->
+    <string-array name="database_operations">
+        <item>DS1 (Shelter Accounts): CREATE, READ, UPDATE (failed attempts, last login)</item>
+        <item>DS2 (Verification Codes): CREATE, READ, UPDATE (mark used)</item>
+        <item>DS3 (Session Tokens): CREATE, READ, UPDATE (logout)</item>
+        <item>DS4 (Audit Logs): CREATE (append-only)</item>
+        <item>DS5 (Pets): CREATE, READ, UPDATE, DELETE</item>
+    </string-array>
+
+    <!-- Implementation Checklist -->
+    <string-array name="implementation_checklist">
+        <item>✓ Shelter Registration UI</item>
+        <item>✓ Email Verification Flow</item>
+        <item>✓ Login UI</item>
+        <item>✓ Dashboard Display</item>
+        <item>✓ Add Pet Form</item>
+        <item>✓ Image Upload Handler</item>
+        <item>✓ Firebase Auth Integration</item>
+        <item>✓ Session Management</item>
+        <item>✓ Audit Logging</item>
+        <item>✓ Error Handling</item>
+    </string-array>
+
+    <!-- DFD Standards Applied -->
+    <string-array name="dfd_standards">
+        <item>✓ Proper DFD symbols (circles for processes, parallel lines for stores)</item>
+        <item>✓ System boundary clearly defined</item>
+        <item>✓ All data flows labeled</item>
+        <item>✓ External entities outside boundary</item>
+        <item>✓ Processes and stores inside boundary</item>
+        <item>✓ No entity-to-entity flows</item>
+        <item>✓ Hierarchical process numbering</item>
+        <item>✓ Every process has inputs/outputs</item>
+        <item>✓ Data relationships documented</item>
+        <item>✓ Error flows included</item>
+    </string-array>
+
+    <!-- Status -->
+    <string name="implementation_status">COMPLETE</string>
+    <string name="resource_files_status">CREATED</string>
+    <string name="dfd_diagram_status">READY</string>
+    <string name="documentation_status">COMPLETE</string>
+
+</resources>
+

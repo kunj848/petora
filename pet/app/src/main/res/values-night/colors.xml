@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash Theme Colors (Dark Mode) -->
+    <color name="splash_gradient_start">#1A237E</color>
+    <color name="splash_gradient_end">#121212</color>
+    <color name="splash_text_color">#FFFFFF</color>
+
+    <!-- Primary Colors (Dark Mode) -->
+    <color name="primary_orange">#FFB74D</color>
+    <color name="primary_orange_dark">#E67E22</color>
+    <color name="primary_pink">#E91E63</color>
+    <color name="primary_light">#37474F</color>
+    <color name="colorPrimary">#FFB74D</color>
+    <color name="primary">#FFB74D</color>
+    <color name="primary_variant">#FF7043</color>
+
+    <!-- Text Colors - Dark Mode -->
+    <color name="text_primary">#E0E0E0</color>
+    <color name="text_secondary">#B0BEC5</color>
+    <color name="text_dark">#FFFFFF</color>
+    <color name="text_light">#BDBDBD</color>
+
+    <!-- Button Colors -->
+    <color name="btn_primary">#FFB74D</color>
+    <color name="btn_secondary">#FFCC80</color>
+
+    <!-- Background Colors - Dark Mode -->
+    <color name="bg_light">#121212</color>
+    <color name="bg_card">#1E1E1E</color>
+    <color name="bg_page">#121212</color>
+
+    <!-- Card Gradient Colors -->
+    <color name="grad_card_start">#1E1E1E</color>
+    <color name="grad_card_end">#121212</color>
+
+    <!-- Basic Colors -->
+    <color name="black">#FFFFFF</color>
+    <color name="white">#121212</color>
+    <color name="red">#FF5252</color>
+    <color name="darkgreen">#81C784</color>
+    <color name="blue">#64B5F6</color>
+    <color name="darkBlue">#3F51B5</color>
+
+    <!-- Border Colors -->
+    <color name="border_light">#333333</color>
+    <color name="colorAccent">#81D4FA</color>
+
+    <!-- Dashboard Colors -->
+    <color name="dashboard_bg">#121212</color>
+    <color name="primaryColor">#4CAF50</color>
+    <color name="primaryLight">#81C784</color>
+    <color name="accentColor">#FF8A65</color>
+    <color name="cardBg">#1E1E1E</color>
+
+    <color name="textPrimary">#E0E0E0</color>
+    <color name="textSecondary">#B0BEC5</color>
+</resources>

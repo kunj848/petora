@@ -1,0 +1,19 @@
+graph TD
+    User -->|Login Data| 10(User Management)
+    10 -->|User Info| DB[(Firebase)]
+
+    User -->|Pet Image| 20(Pet Identification)
+    20 -->|Image Data| ML[MobileNetV2 API]
+    ML -->|Breed Prediction| 20
+    20 -->|Breed Info| DB
+
+    20 -.->|Request Nutrition| 30(Nutrition Suggestion)
+    30 -->|Nutrition Plan| User
+
+    Shelter -->|Add Pet Info| 40(Adoption Management)
+    40 -->|Pet Profile| DB
+    User -->|Adoption Request| 40
+    40 -->|Notify Shelter| Shelter
+
+    Admin -->|Review Users/Shelters| 50(Admin Management)
+    50 -->|Fetch/Update Data| DB

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pet</string>
+    <string name="pet_adoption">Pet Adoption</string>
+    <string name="find_your_best_friend">Find Your Best Friend 🐾</string>
+
+    <!-- Login & Register Strings -->
+    <string name="welcome_back">Welcome Back</string>
+    <string name="sign_in_to_continue">Sign in to continue</string>
+    <string name="login">Login</string>
+    <string name="or_text">OR</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="new_here">New here? </string>
+    <string name="create_account">Create Account</string>
+    <string name="shelter_login">Shelter Login</string>
+    <string name="admin_login">Admin Login</string>
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password</string>
+
+    <!-- Dashboard Strings -->
+    <string name="hello_pet_lover">Hello, Pet Lover!</string>
+    <string name="find_friend_today">Find your new best friend today</string>
+    <string name="categories">Categories</string>
+    <string name="all">All</string>
+    <string name="dogs">Dogs</string>
+    <string name="cats">Cats</string>
+    <string name="birds">Birds</string>
+    <string name="rabbits">Rabbits</string>
+    <string name="others">Others</string>
+    <string name="nearby_pets">Nearby Pets</string>
+    <string name="see_all">See All</string>
+    <string name="adopt_a_friend">Adopt a Friend</string>
+    <string name="give_forever_home">Give a forever home to a pet in need</string>
+    <string name="pet_stores">Pet Stores</string>
+    <string name="find_best_supplies">Find the best supplies for your pet</string>
+    <string name="desc_all_icon">All pets category icon</string>
+    <string name="desc_dog_icon">Dog category icon</string>
+    <string name="desc_cat_icon">Cat category icon</string>
+    <string name="desc_bird_icon">Bird category icon</string>
+    <string name="desc_rabbit_icon">Rabbit category icon</string>
+    <string name="desc_other_icon">Other pets category icon</string>
+    <string name="desc_slider_image">Promotion slider image</string>
+
+    <!-- Existing strings -->
+    <string name="welcome">Welcome</string>
+    <string name="explore_hint">Explore pets and stores using the navigation below.</string>
+    <string name="nav_pets">Pets</string>
+    <string name="nav_stores">Stores</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="list_a_pet">List a Pet for Adoption</string>
+    <string name="photos">Photos</string>
+    <string name="add_photo">Add Photo</string>
+    <string name="basic_info">Basic Information</string>
+    <string name="pet_name_hint">Pet Name *</string>
+    <string name="species_hint">Species *</string>
+    <string name="breed_hint">Breed</string>
+    <string name="color_hint">Color</string>
+    <string name="gender_hint">Gender *</string>
+    <string name="age_years_hint">Age (Years)</string>
+    <string name="age_months_hint">Age (Months)</string>
+    <string name="size_hint">Size</string>
+    <string name="location_hint">Location</string>
+    <string name="about_pet">About the Pet</string>
+    <string name="description_hint">Description</string>
+    <string name="personality_hint">Personality Traits</string>
+    <string name="health_info">Health Information</string>
+    <string name="vaccinated">Vaccinated</string>
+    <string name="neutered">Neutered/Spayed</string>
+    <string name="good_with_kids">Good with Kids</string>
+    <string name="good_with_pets">Good with Other Pets</string>
+    <string name="medical_history_hint">Medical History</string>
+    <string name="adoption_details">Adoption Details</string>
+    <string name="adoption_fee_hint">Adoption Fee ($)</string>
+    <string name="owner_type_hint">Owner Type</string>
+    <string name="contact_name_hint">Contact Name</string>
+    <string name="contact_info_hint">Contact Email/Phone</string>
+    <string name="list_this_pet">List This Pet</string>
+    <string name="add_more_photos">Add More Photos</string>
+    <string name="back_arrow">← Back</string>
+    <string name="add_pet_title">List a Pet for Adoption</string>
+    <string name="add_pet_subtitle">Fill in the details about the pet you want to rehome.</string>
+    <string name="add_store">Add Store</string>
+    <string name="create_store_title">Create Your Store</string>
+    <string name="create_store_subtitle">Fill in the details below to add a new store</string>
+    <string name="store_information">Store Information</string>
+    <string name="contact_information">Contact Information</string>
+    <string name="about_store">About Store</string>
+    <string name="add_photo_button">Add Photo</string>
+    <string name="list_pet_button">List Pet for Adoption</string>
+
+    <string name="welcome_to_pet_adoption">Welcome to Pet Adoption!</string>
+    <string name="find_new_best_friend">Find your new best friend</string>
+    <string name="add_pet_image_desc">Add a new pet</string>
+    <string name="fab_add_pet_desc">Add pet (admin only)</string>
+    <string name="fab_add_store_desc">Add store (admin only)</string>
+    <string name="fab_menu_desc">Open menu (admin only)</string>
+    <string name="welcome_user">Welcome, %1$s</string>
+    <string name="stats_format">Pets: %1$d   Stores: %2$d   Users: %3$d</string>
+    <string name="welcome_admin_default">Welcome, Admin</string>
+    <string name="count_zero">0</string>
+    <string name="label_pets">Pets</string>
+    <string name="label_stores">Stores</string>
+    <string name="label_users">Users</string>
+    <string name="desc_pet_icon">Pet icon</string>
+    <string name="desc_store_icon">Store icon</string>
+    <string name="desc_profile_icon">Profile icon</string>
+    <string name="desc_store_image">Store image</string>
+    <string name="desc_more">More options</string>
+
+    <string name="prompt_species">Select species</string>
+    <string name="prompt_gender">Select gender</string>
+    <string name="prompt_size">Select size</string>
+    <string name="prompt_owner_type">Owner Type</string>
+    <string name="prompt_select_store">Select Store</string>
+
+    <string name="pet_age_format">%1$s years, %2$s months</string>
+    <string name="pet_vaccinated_format">Vaccinated: %1$s</string>
+    <string name="pet_neutered_format">Neutered: %1$s</string>
+    <string name="pet_good_with_kids_format">Good with kids: %1$s</string>
+    <string name="pet_good_with_pets_format">Good with other pets: %1$s</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <string name="admin_name">Admin Name</string>
+    <string name="admin_email">admin@example.com</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="logout">Logout</string>
+
+    <string name="profile_activity_title">Activity</string>
+    <string name="profile_no_activity">No recent activity</string>
+    <string name="profile_loading_activity">Loading activity…</string>
+    <string name="profile_error_loading_activity">Error loading activity</string>
+    <string name="profile_empty_state_message">Follow pets and stores to see their activity here.</string>
+
+    <string name="min_age_hint">Min age (years)</string>
+    <string name="max_age_hint">Max age (years)</string>
+
+    <string name="title_our_pets">Our Pets</string>
+    <string name="title_nearby_stores">Nearby Stores</string>
+    <string name="default_web_client_id">default_web_client_id</string>
+    <string name="admin_portal">Admin Portal</string>
+    <string name="todo">TODO</string>
+    <string name="secure_access_restricted">Secure Access Restricted</string>
+    <string name="administrator_id">Administrator ID</string>
+    <string name="security_password">Security Password</string>
+    <string name="authorize_access">AUTHORIZE ACCESS</string>
+    <string name="exit_portal">Exit Portal</string>
+    <string name="security_icon">Security Icon</string>
+    <string name="portal_security_key">Portal Security Key</string>
+    <string name="managed_shelters">Managed Shelters</string>
+    <string name="recent_pets">Recent Pets</string>
+    <string name="search_pets_breeds_or_shelters">Search pets, breeds or shelters…</string>
+    <string name="users">Users</string>
+    <string name="_0">0</string>
+    <string name="shelters">Shelters</string>
+    <string name="pet_image_description">Pet Image</string>
+    <string name="store_image_description">Store Image</string>
+    <string name="pet_information">Pet Information</string>
+    <string name="pet_name">Pet Name</string>
+    <string name="breed">Breed</string>
+    <string name="age_years">Age (Years)</string>
+    <string name="color">Color</string>
+    <string name="gender_male_female">Gender (Male/Female)</string>
+    <string name="size_small_medium_large">Size (Small/Medium/Large)</string>
+    <string name="location">Location</string>
+    <string name="adoption_fees">Adoption Fees</string>
+    <string name="add_pet">Add Pet</string>
+    <string name="adoption_page_pending">⏳ Adoption page pending</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+    <string name="breed_age">Breed | Age</string>
+    <string name="fees_0">Fees: ₹0</string>
+    <string name="processing">PROCESSING</string>
+    <string name="by_user_name">By: User Name</string>
+
+    <string name="loading_placeholder">Loading...</string>
+
+    <!-- Food Form Strings -->
+    <string name="food_suggestion_form">🍖 Food Suggestion Form</string>
+    <string name="food_form_subtitle">Provide nutritional guidance for your pets</string>
+    <string name="pet_identification">🐾 Pet Identification</string>
+    <string name="enter_pet_name">Enter Pet Name</string>
+    <string name="meal_schedule">🕒 Meal Schedule</string>
+    <string name="breakfast_details">🌅 Breakfast Details</string>
+    <string name="lunch_details">☀️ Lunch Details</string>
+    <string name="dinner_details">🌙 Dinner Details</string>
+    <string name="precautions_optional">⚠️ Precautions (Optional)</string>
+    <string name="health_precautions_allergies">Health precautions &amp; allergies</string>
+    <string name="clear">Clear</string>
+    <string name="save_suggestion">Save Suggestion</string>
+
+    <!-- Adoption Form Arrays -->
+    <string-array name="gender_array">
+        <item>Select Gender</item>
+        <item>Male</item>
+        <item>Female</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="occupation_array">
+        <item>Select Occupation</item>
+        <item>Student</item>
+        <item>Salaried</item>
+        <item>Self-Employed</item>
+        <item>Business</item>
+        <item>Unemployed</item>
+        <item>Retired</item>
+    </string-array>
+
+    <string-array name="schedule_array">
+        <item>Select Work Schedule</item>
+        <item>Full-Time</item>
+        <item>Part-Time</item>
+        <item>Flexible</item>
+        <item>Work from Home</item>
+    </string-array>
+
+    <string-array name="experience_array">
+        <item>Select Experience</item>
+        <item>First Time</item>
+        <item>Some Experience</item>
+        <item>Experienced</item>
+    </string-array>
+
+    <!-- Shelter Login Strings -->
+    <string name="shelter_login_title">Shelter Login</string>
+    <string name="shelter_login_subtitle">Access your shelter dashboard</string>
+    <string name="shelter_login_button">Login as Shelter</string>
+    <string name="shelter_login_info">Only verified shelter accounts can login here</string>
+    <string name="shelter_help_text">For assistance, contact support@petora.com</string>
+    <string name="security_info">Security Notice</string>
+    <string name="shelter_security_notice">Your account is secure. We never share your data with third parties.</string>
+
+</resources>

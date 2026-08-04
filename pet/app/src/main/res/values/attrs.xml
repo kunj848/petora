@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="colorBackground" format="color" />
+    <attr name="colorTertiary" format="color" />
+    <attr name="colorTertiaryVariant" format="color" />
+    <attr name="colorErrorDark" format="color" />
+</resources>

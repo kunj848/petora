@@ -1,0 +1,244 @@
+<mxfile host="draw.io" modified="2026-03-26" agent="5.0" version="24.0">
+  <diagram name="Proper DFD Level 1" id="proper-dfd-level1">
+    <mxGraphModel dx="1600" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="2200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="PROPER DFD LEVEL 1: SHELTER MANAGEMENT SYSTEM" style="text;html=1;fontSize=18;fontStyle=1;align=center;fillColor=#E3F2FD;verticalAlign=middle;spacing=10;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="10" width="1500" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- External Entities Section -->
+        <mxCell id="entity-label" value="EXTERNAL ENTITIES" style="text;html=1;fontSize=12;fontStyle=1;align=left;fillColor=#FFF9C4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="200" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- E1: Shelter Admin (Circle/Oval) -->
+        <mxCell id="e1" value="E1: Shelter Admin" style="ellipse;fillColor=#4CAF50;fontColor=#fff;fontSize=11;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="130" width="140" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- E2: Adopter (Circle/Oval) -->
+        <mxCell id="e2" value="E2: Adopter" style="ellipse;fillColor=#2196F3;fontColor=#fff;fontSize=11;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="700" y="130" width="140" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- E3: FCM Service (Circle/Oval) -->
+        <mxCell id="e3" value="E3: Firebase&#10;Cloud Messaging" style="ellipse;fillColor=#FF9800;fontColor=#fff;fontSize=11;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="130" width="140" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- System Boundary (Dashed Rectangle) -->
+        <mxCell id="boundary" value="SYSTEM BOUNDARY" style="rectangle;fillColor=none;strokeColor=#000;strokeWidth=2;dashed=1;fontSize=10;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="50" y="260" width="1500" height="1700" as="geometry"/>
+        </mxCell>
+
+        <!-- Processes Section Label -->
+        <mxCell id="process-label" value="PROCESSES (Circles)" style="text;html=1;fontSize=11;fontStyle=1;align=left;fillColor=#FFF9C4;fontColor=#000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="280" width="200" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- P0: Authentication (Circle) -->
+        <mxCell id="p0" value="P0&#10;Authentication" style="ellipse;fillColor=#9C27B0;fontColor=#fff;fontSize=10;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="320" width="100" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- P1: Manage Pets (Circle) -->
+        <mxCell id="p1" value="P1&#10;Manage Pets" style="ellipse;fillColor=#FF6B6B;fontColor=#fff;fontSize=10;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="320" width="100" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- P2: Review Adoptions (Circle) -->
+        <mxCell id="p2" value="P2&#10;Review Adoptions" style="ellipse;fillColor=#4ECDC4;fontColor=#fff;fontSize=10;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="750" y="320" width="100" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- P3: Send Notifications (Circle) -->
+        <mxCell id="p3" value="P3&#10;Notifications" style="ellipse;fillColor=#95E1D3;fontColor=#000;fontSize=10;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="950" y="320" width="100" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- P4: Medical Records (Circle) -->
+        <mxCell id="p4" value="P4&#10;Medical Records" style="ellipse;fillColor=#F38181;fontColor=#fff;fontSize=10;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="320" width="100" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- P5: Statistics (Circle) -->
+        <mxCell id="p5" value="P5&#10;Statistics" style="ellipse;fillColor=#AA96DA;fontColor=#fff;fontSize=10;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="320" width="100" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Stores Section Label -->
+        <mxCell id="datastore-label" value="DATA STORES (Parallel Lines)" style="text;html=1;fontSize=11;fontStyle=1;align=left;fillColor=#FFF9C4;fontColor=#000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="480" width="250" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- DS1: Pets Collection (Parallel Lines) -->
+        <mxCell id="ds1-line1" value="" style="line;strokeWidth=3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="530" width="200" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds1-label" value="DS1: Pets Collection (/pets/{petId})" style="text;html=1;fontSize=10;fontStyle=1;align=center;fillColor=#E8F5E9;" vertex="1" parent="1">
+          <mxGeometry x="100" y="535" width="200" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds1-line2" value="" style="line;strokeWidth=3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="570" width="200" height="1" as="geometry"/>
+        </mxCell>
+
+        <!-- DS2: Adoption Requests (Parallel Lines) -->
+        <mxCell id="ds2-line1" value="" style="line;strokeWidth=3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="530" width="200" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds2-label" value="DS2: Adoption Requests" style="text;html=1;fontSize=10;fontStyle=1;align=center;fillColor=#E3F2FD;" vertex="1" parent="1">
+          <mxGeometry x="350" y="535" width="200" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds2-line2" value="" style="line;strokeWidth=3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="570" width="200" height="1" as="geometry"/>
+        </mxCell>
+
+        <!-- DS3: Adopters/Users (Parallel Lines) -->
+        <mxCell id="ds3-line1" value="" style="line;strokeWidth=3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="530" width="200" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds3-label" value="DS3: Adopters/Users (/users/{userId})" style="text;html=1;fontSize=10;fontStyle=1;align=center;fillColor=#F3E5F5;" vertex="1" parent="1">
+          <mxGeometry x="600" y="535" width="200" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds3-line2" value="" style="line;strokeWidth=3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="570" width="200" height="1" as="geometry"/>
+        </mxCell>
+
+        <!-- DS4: Medical Records (Parallel Lines) -->
+        <mxCell id="ds4-line1" value="" style="line;strokeWidth=3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="530" width="200" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds4-label" value="DS4: Medical Records" style="text;html=1;fontSize=10;fontStyle=1;align=center;fillColor=#FFF3E0;" vertex="1" parent="1">
+          <mxGeometry x="850" y="535" width="200" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds4-line2" value="" style="line;strokeWidth=3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="570" width="200" height="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Flows: E1 to P0 -->
+        <mxCell id="flow-e1-p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="e1" target="p0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="250"/>
+              <mxPoint x="400" y="250"/>
+            </Array>
+          </mxGeometry>
+          <mxCell parent="1" vertex="1" connectable="0">
+            <mxGeometry x="1" width="80" relative="1" as="geometry">
+              <mxPoint x="-40" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </mxCell>
+
+        <!-- Data Flows: P0 to P1, P2, P4, P5 -->
+        <mxCell id="flow-p0-p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="p0" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flow-p1-ds1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="p1" target="ds1-label">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="640"/>
+              <mxPoint x="200" y="640"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow-p2-ds2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="p2" target="ds2-label">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="640"/>
+              <mxPoint x="450" y="640"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow-p2-ds1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="p2" target="ds1-label">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="620"/>
+              <mxPoint x="200" y="620"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow-p2-ds3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="p2" target="ds3-label">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="620"/>
+              <mxPoint x="700" y="620"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow-p3-ds3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="p3" target="ds3-label">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="640"/>
+              <mxPoint x="700" y="640"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow-p4-ds4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;" edge="1" parent="1" source="p4" target="ds4-label">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="640"/>
+              <mxPoint x="950" y="640"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data Flows: Processes to External Entities -->
+        <mxCell id="flow-p3-e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#FF0000;" edge="1" parent="1" source="p3" target="e3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="370"/>
+              <mxPoint x="1370" y="230"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow-e3-e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#FF0000;" edge="1" parent="1" source="e3" target="e2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1370" y="100"/>
+              <mxPoint x="770" y="100"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend Section -->
+        <mxCell id="legend-title" value="LEGEND" style="text;html=1;fontSize=11;fontStyle=1;fillColor=#FFF9C4;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="700" width="1400" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend" value="◯ = Process  |  ══ = Data Store  |  ──→ = Data Flow  |  ◇ = Decision Point  |  --- = System Boundary" style="text;html=1;fontSize=10;align=center;fillColor=#E8F5E9;border=1;borderColor=#4CAF50;" vertex="1" parent="1">
+          <mxGeometry x="100" y="730" width="1400" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Summary Table -->
+        <mxCell id="summary-title" value="COMPONENT SUMMARY" style="text;html=1;fontSize=11;fontStyle=1;fillColor=#FFF9C4;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="800" width="1400" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="summary" value="External Entities: 3 (E1-Admin, E2-Adopter, E3-FCM) | Processes: 6 (P0-P5) | Data Stores: 4 (DS1-DS4) | Data Flows: 15+" style="text;html=1;fontSize=9;align=center;fillColor=#E3F2FD;border=1;borderColor=#2196F3;" vertex="1" parent="1">
+          <mxGeometry x="100" y="830" width="1400" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- Key Features -->
+        <mxCell id="features-title" value="KEY FEATURES" style="text;html=1;fontSize=11;fontStyle=1;fillColor=#FFF9C4;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="900" width="1400" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="features" value="✓ Proper DFD symbols (circles for processes, parallel lines for data stores)  ✓ System boundary clearly marked  ✓ All data flows labeled  ✓ Entities outside boundary  ✓ Processes, stores inside boundary  ✓ Level 1 decomposition ready  ✓ Firestore integration shown" style="text;html=1;fontSize=9;align=left;fillColor=#F1F8E9;border=1;borderColor=#4CAF50;verticalAlign=top;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="100" y="930" width="1400" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

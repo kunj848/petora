@@ -1,0 +1,109 @@
+<mxfile host="draw.io" modified="2026-03-26" agent="5.0">
+  <diagram name="Process 3.0 - Adoption Request" id="p3">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="PROCESS 3.0: ADOPTION REQUEST SUBMISSION &amp; APPROVAL" style="text;html=1;fontSize=15;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="800" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase1-label" value="PHASE 1: SUBMISSION" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#E3F2FD;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="80" width="800" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="Adopter Taps&#10;&quot;Request Adoption&quot;" style="ellipse;fillColor=#4CAF50;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="130" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1" value="Load Request Form&#10;Pre-filled: Name, Email,&#10;Phone, Address, Pet Info" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="230" width="300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s1" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="Adopter Fills Form&#10;&amp; Clicks Submit" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="350" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value="Form Valid?" style="rhombus;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="375" y="460" width="250" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p2" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="(7) ERROR:&#10;Show Error Dialog" style="fillColor=#F44336;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="480" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae1" value="NO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="d1" target="e1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="Create Request Document&#10;Status = PENDING&#10;Set submittedAt = now()" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="620" width="300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="YES" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="d1" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="Write Request to Firestore&#10;/adoptionRequests/{requestId}" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="750" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p3" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="Trigger FCM Notification&#10;to Shelter Admin" style="rounded=1;fillColor=#9C27B0;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="860" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p4" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="(8) Show Success&#10;&quot;Request Submitted!&quot;" style="ellipse;fillColor=#4CAF50;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="980" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p5" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase2-label" value="PHASE 2: SHELTER REVIEW &amp; APPROVAL" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#FFF3E0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1080" width="800" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p6" value="Shelter Receives Push&#10;Notification" style="rounded=1;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1130" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s2" target="p6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p7" value="Reviews Request Details:&#10;• Adopter Info&#10;• Pet Medical History&#10;• Previous Adoptions" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1240" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p6" target="p7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="Decision?" style="rhombus;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="375" y="1390" width="250" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p7" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="(9) APPROVED:&#10;Update Status, Pet Status" style="fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1410" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="(10) REJECTED:&#10;Update Status,&#10;Keep Pet Available" style="fillColor=#F44336;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="750" y="1410" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae2" value="APPROVE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="d2" target="e2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae3" value="REJECT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="d2" target="e3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p8" value="(11) Trigger FCM&#10;Notification to Adopter" style="rounded=1;fillColor=#9C27B0;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1540" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="a11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="e2" target="p8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="e3" target="p8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

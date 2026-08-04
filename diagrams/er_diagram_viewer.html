@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petora AI - ER Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: white;
+            --card-bg: #1e293b;
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --accent: #f472b6;
+            --text: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 25rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.025em;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-top: 10px;
+            font-size: 3.5srem;
+        }
+
+        #diagram-container {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+            padding: 30px;
+            overflow: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+            font-size: 1rem;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(56, 189, 248, 0.4);
+            filter: brightness(1.1);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .mermaid {
+            width: 100%;
+            visibility: hidden;
+        }
+
+        .mermaid[data-processed="true"] {
+            visibility: visible;
+        }
+
+        /* Premium Look for Mermaid Elements */
+        .er.relationshipLine {
+            stroke: var(--primary) !important;
+            stroke-width: 2px !important;
+        }
+
+        .er.entityBox {
+            fill: var(--card-bg) !important;
+            stroke: var(--secondary) !important;
+            stroke-width: 2px !important;
+        }
+
+        .er.entityLabel {
+            fill: var(--text) !important;
+            font-weight: 600 !important;
+            font-size: 20px !important;
+        }
+
+        .er.attributeBox {
+            fill: rgba(30, 41, 59, 0.8) !important;
+            stroke: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .er.attributeText {
+            fill: #cbd5e1 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="capture-area">
+
+        <div id="diagram-container">
+            <pre class="mermaid">
+erDiagram
+    USERS ||--o{ SHELTERS : "manages"
+    USERS ||--o{ ADOPTION_REQUESTS : "makes"
+    USERS ||--o{ PET_FOOD_LOGS : "logs"
+    USERS ||--o{ CONTACT_PERSONNEL : "notifies"
+    SHELTERS ||--o{ PETS : "houses"
+    PETS ||--o{ ADOPTION_REQUESTS : "associated with"
+    PETS ||--o{ PET_FOOD_LOGS : "monitored"
+    SHELTERS ||--o{ PET_FOOD_LOGS : "records"
+
+    USERS {
+        int user_id PK
+        varchar first_name
+        varchar last_name
+        varchar email "UNIQUE"
+        varchar password_hash
+        timestamp created_at
+        enum user_type "Adopter|Shelter_Staff|Admin"
+    }
+
+    PETS {
+        int pet_id PK
+        int shelter_id FK
+        varchar name
+        enum species "Dog|Cat|Bird|Other"
+        varchar breed
+        int age_months
+        enum gender "Male|Female"
+        boolean is_vaccinated
+        boolean is_neutered
+        text description
+        timestamp added_at
+        enum adoption_status "Available|Adopted|Pending"
+    }
+
+    SHELTERS {
+        int shelter_id PK
+        int user_id FK
+        varchar shelter_name
+        varchar address
+        varchar city
+        varchar state
+        varchar phone
+        timestamp registered_at
+    }
+
+    ADOPTION_REQUESTS {
+        int request_id PK
+        int user_id FK
+        int pet_id FK
+        timestamp application_date
+        enum request_status "Submitted|Reviewed|Approved|Rejected"
+        text message_from_adopter
+        timestamp updated_at
+    }
+
+    PET_FOOD_LOGS {
+        string petId FK
+        string shelterId FK
+        string userEmail FK
+        string petName
+        string foodType "Breakfast|Lunch|Dinner"
+        string description
+        string petImageUrl
+        number createdAt
+        timestamp timestamp
+    }
+
+    CONTACT_PERSONNEL {
+        string name
+        string email
+        string contact
+        string role
+        string createdBy FK
+        datetime timestamp
+    }
+            </pre>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="download-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download Premium Diagram (PNG)
+        </button>
+    </div>
+
+    <script>
+        // Initialize Mermaid with custom theme
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            securityLevel: 'loose',
+            fontFamily: 'Outfit',
+            er: {
+                useMaxWidth: true,
+                diagramPadding: 30,
+                layoutDirection: 'TB',
+                minEntityWidth: 160,
+                minEntityHeight: 80
+            }
+        });
+
+        // Download logic
+        document.getElementById('download-btn').addEventListener('click', () => {
+            const node = document.getElementById('capture-area');
+            const btn = document.getElementById('download-btn');
+
+            btn.innerHTML = 'Generating...';
+            btn.style.opacity = '0.7';
+
+            htmlToImage.toPng(node, {
+                backgroundColor: '#0f172a',
+                pixelRatio: 2, // High resolution
+                style: {
+                    transform: 'scale(1)',
+                    transformOrigin: 'top left'
+                }
+            })
+                .then((dataUrl) => {
+                    const link = document.createElement('a');
+                    link.download = 'petora_er_diagram_v2.png';
+                    link.href = dataUrl;
+                    link.click();
+
+                    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Downloaded!';
+                    setTimeout(() => {
+                        btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Premium Diagram (PNG)';
+                        btn.style.opacity = '1';
+                    }, 3000);
+                })
+                .catch((error) => {
+                    console.error('Download failed:', error);
+                    btn.innerHTML = 'Error! Try Again';
+                    btn.style.opacity = '1';
+                });
+        });
+    </script>
+</body>
+
+</html>

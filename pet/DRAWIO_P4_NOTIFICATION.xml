@@ -1,0 +1,97 @@
+<mxfile host="draw.io" modified="2026-03-26" agent="5.0">
+  <diagram name="Process 4.0 - Notification System" id="p4">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="PROCESS 4.0: NOTIFICATION SYSTEM (FCM)" style="text;html=1;fontSize=16;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="20" width="700" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="Event Triggered&#10;(Request Status Changed)" style="ellipse;fillColor=#4CAF50;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="100" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1" value="Cloud Function Triggered:&#10;onAdoptionRequestUpdate()" style="rounded=1;fillColor=#9C27B0;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="200" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s1" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="Extract Request Data:&#10;• userId (adopter)&#10;• shelterId&#10;• Request status&#10;• Pet name &amp; image" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="300" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="Determine Notification Type:&#10;• REQUEST_APPROVED&#10;• REQUEST_REJECTED&#10;• REQUEST_RECEIVED" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="430" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p2" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="Build Notification Payload:&#10;{&#10;  title: &quot;Adoption Status&quot;,&#10;  body: &quot;Request Approved!&quot;,&#10;  data: {petName, requestId}&#10;}" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="350" y="560" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p3" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="Get User FCM Tokens&#10;from Database:&#10;/users/{userId}/fcmTokens[]" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="700" width="300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p4" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value="Has FCM Tokens?" style="rhombus;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="375" y="830" width="250" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p5" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="(12) NO TOKENS:&#10;Log Attempt, Retry Later" style="fillColor=#F44336;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="850" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae1" value="NO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="d1" target="e1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p6" value="Send via Firebase&#10;Cloud Messaging (FCM):&#10;messaging.send()" style="rounded=1;fillColor=#9C27B0;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="980" width="300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" value="YES" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="d1" target="p6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p7" value="FCM Sends to Device" style="rounded=1;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1110" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p6" target="p7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="Device Online?" style="rhombus;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="375" y="1210" width="250" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p7" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="(13) DELIVERED:&#10;Notification in System Tray" style="ellipse;fillColor=#4CAF50;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1230" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae2" value="YES" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="d2" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="(14) QUEUED:&#10;Waiting for Device Online" style="ellipse;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="750" y="1230" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae3" value="NO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="d2" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p8" value="(15) Log Notification&#10;to /notifications/{userId}/history" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1360" width="300" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="a10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s2" target="p8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s3" target="p8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

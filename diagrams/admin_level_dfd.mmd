@@ -1,0 +1,11 @@
+graph TD
+    A[Admin] -->|Login| 10(Admin Authentication)
+    10 -->|Access Granted| A
+    A -->|View Shelters| 20(Manage Shelters)
+    20 -->|Fetch Shelters| DB[(Firestore database)]
+    DB -->|Shelter Data| 20
+    20 -->|Approve/Reject| DB
+    A -->|View Users| 30(Manage Users)
+    30 -->|Fetch Users| DB
+    DB -->|User List| 30
+    30 -->|Block/Unblock| DB

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ====== ULTRA-PREMIUM COMPONENT STYLES ====== -->
+
+    <!-- BUTTON STYLES -->
+    <style name="ButtonPremiumPrimary" parent="Widget.MaterialComponents.Button">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingStart">@dimen/spacing_xl</item>
+        <item name="android:paddingEnd">@dimen/spacing_xl</item>
+        <item name="android:minHeight">@dimen/btn_height_md</item>
+        <item name="cornerRadius">@dimen/btn_corner_radius</item>
+        <item name="backgroundTint">@color/premium_primary</item>
+        <item name="elevation">@dimen/elevation_md</item>
+        <item name="android:stateListAnimator">@animator/btn_elevation_premium</item>
+    </style>
+
+    <!-- CARD STYLES -->
+    <style name="CardPremium" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/elevation_md</item>
+        <item name="cardBackgroundColor">@color/premium_surface_light</item>
+        <item name="strokeColor">@color/premium_border_light</item>
+        <item name="strokeWidth">@dimen/stroke_light</item>
+    </style>
+
+    <!-- INPUT FIELD STYLES -->
+    <style name="TextInputPremium" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
+        <item name="boxStrokeColor">@color/premium_border_light</item>
+        <item name="boxBackgroundColor">@color/premium_surface_elevated</item>
+        <item name="android:minHeight">@dimen/input_height</item>
+        <item name="android:paddingStart">@dimen/input_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/input_padding_horizontal</item>
+    </style>
+
+    <!-- CHIP STYLES -->
+    <style name="ChipPremium" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="chipCornerRadius">@dimen/radius_full</item>
+        <item name="chipBackgroundColor">@color/premium_surface_elevated</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- DIVIDER STYLES -->
+    <style name="DividerPremium">
+        <item name="android:background">@color/premium_divider_light</item>
+        <item name="android:layout_height">@dimen/stroke_light</item>
+    </style>
+
+    <!-- BOTTOM SHEET STYLES -->
+    <style name="BottomSheetPremium" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/bg_bottom_sheet_premium</item>
+    </style>
+
+    <!-- TOOLBAR STYLES -->
+    <style name="ToolbarPremium">
+        <item name="android:background">@color/premium_surface_light</item>
+        <item name="android:elevation">@dimen/elevation_sm</item>
+        <item name="android:textColorPrimary">@color/premium_text_primary</item>
+    </style>
+
+    <!-- PROGRESS BAR STYLES -->
+    <style name="ProgressBarPremium" parent="Widget.AppCompat.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/progress_bar_premium</item>
+        <item name="android:minHeight">4dp</item>
+        <item name="android:maxHeight">4dp</item>
+    </style>
+
+    <!-- FLOATING ACTION BUTTON STYLES -->
+    <style name="FABPremium" parent="Widget.Design.FloatingActionButton">
+        <item name="fabSize">normal</item>
+        <item name="backgroundTint">@color/premium_primary</item>
+        <item name="elevation">@dimen/elevation_lg</item>
+        <item name="android:scaleType">center</item>
+    </style>
+
+    <!-- BOTTOM NAVIGATION STYLES -->
+    <style name="BottomNavigationPremium" parent="Widget.Design.BottomNavigationView">
+        <item name="android:background">@color/premium_surface_light</item>
+        <item name="elevation">@dimen/elevation_lg</item>
+        <item name="itemIconTint">@color/premium_text_tertiary</item>
+        <item name="itemTextColor">@color/premium_text_tertiary</item>
+    </style>
+
+</resources>
+

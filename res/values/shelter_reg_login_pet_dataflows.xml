@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SHELTER REGISTRATION, LOGIN & ADD PET DFD LEVEL 1 -->
+    <!-- Data Flows Configuration -->
+
+    <!-- REGISTRATION FLOW -->
+    <item name="dataflow_registration" type="id"/>
+    <string name="dataflow_registration_id">FLOW_REG</string>
+    <string name="dataflow_registration_name">Shelter Registration Flow</string>
+    <string name="dataflow_registration_description">Complete registration workflow from E1 through account creation</string>
+
+    <string-array name="dataflow_registration_steps">
+        <item>E1 (New Shelter) → P1: Sends registration data</item>
+        <item>P1 → P2: Passes data for validation</item>
+        <item>P2 → DS1: Check if email already exists</item>
+        <item>P2 → P3: If valid, send verification email</item>
+        <item>P3 → E3: Send email with verification code</item>
+        <item>P3 → DS2: Store verification code with 10-min expiry</item>
+        <item>E3 → E1: Email with verification link</item>
+        <item>E1 → P4: User clicks link with code</item>
+        <item>P4 → DS2: Check if code is valid and not expired</item>
+        <item>P4 → P5: If verified, create account</item>
+        <item>P5 → E4: Create Firebase Auth account</item>
+        <item>P5 → DS1: Store shelter account</item>
+        <item>P5 → E1: Account created confirmation</item>
+    </string-array>
+
+    <!-- EMAIL VERIFICATION FLOW -->
+    <item name="dataflow_email_verify" type="id"/>
+    <string name="dataflow_email_verify_id">FLOW_EMAIL_VERIFY</string>
+    <string name="dataflow_email_verify_name">Email Verification Flow</string>
+    <string name="dataflow_email_verify_source">P3 → E3 → E1 → P4</string>
+
+    <string-array name="dataflow_email_verify_data">
+        <item>Outgoing: verification_code, verification_link, shelter_email</item>
+        <item>Incoming: verification_code, shelter_action (click link)</item>
+    </string-array>
+
+    <!-- LOGIN FLOW -->
+    <item name="dataflow_login" type="id"/>
+    <string name="dataflow_login_id">FLOW_LOGIN</string>
+    <string name="dataflow_login_name">Shelter Login Flow</string>
+    <string name="dataflow_login_description">Complete login workflow from E2 through dashboard display</string>
+
+    <string-array name="dataflow_login_steps">
+        <item>E2 (Existing Shelter) → P6: Sends email and password</item>
+        <item>P6 → P7: Pass credentials for verification</item>
+        <item>P7 → DS1: Query shelter by email</item>
+        <item>P7: Verify password hash matches</item>
+        <item>P7 → E4: Firebase authentication</item>
+        <item>P7 → DS3: Create and store session token</item>
+        <item>P7 → DS4: Log successful login</item>
+        <item>P7 → P8: Pass session token</item>
+        <item>P8 → E2: Show dashboard menu</item>
+    </string-array>
+
+    <!-- ADD PET FLOW -->
+    <item name="dataflow_add_pet" type="id"/>
+    <string name="dataflow_add_pet_id">FLOW_ADD_PET</string>
+    <string name="dataflow_add_pet_name">Add Pet Flow</string>
+    <string name="dataflow_add_pet_description">Complete pet addition workflow after login</string>
+
+    <string-array name="dataflow_add_pet_steps">
+        <item>E5 (Admin User) → P8: Click "Add Pet" from menu</item>
+        <item>P8 → P9: Open pet form</item>
+        <item>E5 → P9: Fill pet details and upload images</item>
+        <item>P9 → P10: Validate all pet fields</item>
+        <item>P10: Validate pet data rules (9 validations)</item>
+        <item>P10 → P11: If valid, proceed to save</item>
+        <item>P11: Upload images to Firebase Storage</item>
+        <item>P11: Generate unique Pet ID</item>
+        <item>P11 → DS1 (DS5): Store pet record with shelter_id link</item>
+        <item>P11 → DS4: Log pet addition</item>
+        <item>P11 → E5: Pet added confirmation with Pet ID</item>
+    </string-array>
+
+    <!-- FAILED LOGIN FLOW -->
+    <item name="dataflow_failed_login" type="id"/>
+    <string name="dataflow_failed_login_id">FLOW_FAILED_LOGIN</string>
+    <string name="dataflow_failed_login_name">Failed Login Flow</string>
+
+    <string-array name="dataflow_failed_login_steps">
+        <item>E2 → P6: Submit wrong credentials</item>
+        <item>P6 → P7: Pass to verification</item>
+        <item>P7 → DS1: Query shelter</item>
+        <item>P7: Password verification fails</item>
+        <item>P7: Increment failed_login_attempts in DS1</item>
+        <item>If attempts >= 5: Lock account temporarily</item>
+        <item>P7 → DS4: Log failed login attempt</item>
+        <item>P7 → E2: Return error message</item>
+    </string-array>
+
+    <!-- VALIDATION FAILURE FLOW -->
+    <item name="dataflow_validation_fail" type="id"/>
+    <string name="dataflow_validation_fail_id">FLOW_VAL_FAIL</string>
+    <string name="dataflow_validation_fail_name">Registration Validation Failure Flow</string>
+
+    <string-array name="dataflow_validation_fail_scenarios">
+        <item>Invalid email format → P2 rejects → Error to E1</item>
+        <item>Weak password → P2 rejects → Error to E1</item>
+        <item>Email already exists → P2 queries DS1 → Error to E1</item>
+        <item>Verification code expired → P4 checks DS2 → Error to E1</item>
+        <item>Verification code invalid → P4 checks DS2 → Error to E1</item>
+    </string-array>
+
+    <!-- DATA FLOW SUMMARY -->
+    <string-array name="critical_dataflows">
+        <item>FLOW_REG - Shelter Registration (E1→P1→P2→P3→E3→P4→P5→DS1→E4)</item>
+        <item>FLOW_EMAIL_VERIFY - Email Verification (P3→E3→E1→P4→DS2)</item>
+        <item>FLOW_LOGIN - Shelter Login (E2→P6→P7→DS1→E4→DS3→P8)</item>
+        <item>FLOW_ADD_PET - Add Pet (E5→P9→P10→P11→DS5→E5)</item>
+        <item>FLOW_FAILED_LOGIN - Failed Login (E2→P6→P7→DS1→DS4→E2)</item>
+    </string-array>
+
+    <!-- Data Flow Count -->
+    <integer name="total_dataflows">5</integer>
+    <integer name="critical_flows">5</integer>
+    <integer name="total_flow_connections">40</integer>
+
+    <!-- DFD RULES -->
+    <string-array name="dfd_rules">
+        <item>All flows have source and target</item>
+        <item>No entity-to-entity flows (must go through process)</item>
+        <item>External services (E3, E4) connected to appropriate processes</item>
+        <item>Data stores accessed only by processes</item>
+        <item>All process inputs and outputs specified</item>
+        <item>Validation occurs before data persistence</item>
+        <item>Audit logging for all major actions</item>
+        <item>Security checks at authentication points</item>
+    </string-array>
+
+</resources>
+

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petora AI - Quality Assurance & Test Strategy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --card-bg: #111827;
+            --primary: #06b6d4;
+            --secondary: #3b82f6;
+            --accent: #8b5cf6;
+            --text-main: #f3f4f6;
+            --text-dim: #9ca3af;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .hero {
+            position: relative;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(3, 7, 18, 0.7), rgba(3, 7, 18, 0.9)), url('qa_testing_hero_1776423176148.png');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -80px auto 100px;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 8px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Test Approaches Grid */
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .approach-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .approach-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .approach-item h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+        }
+
+        /* Tabular Format */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--primary);
+            text-align: left;
+            padding: 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(6, 182, 212, 0.2);
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-critical { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .status-high { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .status-medium { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .download-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="hero-content">
+            <p>PETORA AI PROJECT</p>
+            <h1>QA Test & Implementation Plan</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- SECTION: TEST APPROACHES -->
+        <div class="section-card">
+            <h2 class="section-title">Implementation & Test Approaches</h2>
+            <div class="approach-grid">
+                <div class="approach-item">
+                    <h3>Manual Functional Testing</h3>
+                    <p>Rigorous manual verification of UI components, navigation flows, and core adoption logic to ensure zero-defect user journeys.</p>
+                </div>
+                <div class="approach-item">
+                    <h3>Firebase/Backend Strategy</h3>
+                    <p>Testing Firestore security rules, data triggers, and real-time synchronization consistency between the app and remote database.</p>
+                </div>
+                <div class="approach-item">
+                    <h3>Edge Case Validation</h3>
+                    <p>Validating behavior under low-network conditions, improper file formats for pet images, and unauthorized access attempts.</p>
+                </div>
+                <div class="approach-item">
+                    <h3>End-to-End Workflow</h3>
+                    <p>Simulating the full lifecycle from User Signup -> Shelter Verification -> Pet Posting -> Adoption Request -> Approval.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: TEST CASES -->
+        <div class="section-card">
+            <h2 class="section-title">Core Application Test Cases</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test ID</th>
+                            <th>Module</th>
+                            <th>Description</th>
+                            <th>Expected Result</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TC-001</td>
+                            <td>Authentication</td>
+                            <td>Verify Adopter can register with unique email and valid password.</td>
+                            <td>Successful creation of user document in Firestore 'users' collection.</td>
+                            <td><span class="status-pill status-critical">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td>TC-002</td>
+                            <td>Pet Inventory</td>
+                            <td>Add a new pet profile with all mandatory fields and image.</td>
+                            <td>Pet appears in 'Available' list with high-quality image preview.</td>
+                            <td><span class="status-pill status-high">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td>TC-003</td>
+                            <td>Adoption Flow</td>
+                            <td>Submit adoption request for a pet already in 'Pending' state.</td>
+                            <td>Application rejected with message: "Pet is currently being reviewed".</td>
+                            <td><span class="status-pill status-medium">MEDIUM</span></td>
+                        </tr>
+                        <tr>
+                            <td>TC-004</td>
+                            <td>Shelter Dashboard</td>
+                            <td>Shelter staff updates a pet's vaccination status.</td>
+                            <td>Firestore updates in real-time and status pill changes on client side.</td>
+                            <td><span class="status-pill status-high">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td>TC-005</td>
+                            <td>Feeding Logs</td>
+                            <td>Log a 'Breakfast' entry for a specific pet.</td>
+                            <td>Log appears in 'pet_food_logs' and is visible to shelter staff only.</td>
+                            <td><span class="status-pill status-medium">MEDIUM</span></td>
+                        </tr>
+                        <tr>
+                            <td>TC-006</td>
+                            <td>Validation</td>
+                            <td>Enter invalid mobile number (5 digits) in Shelter Profile.</td>
+                            <td>Real-time error message displayed: "Invalid phone number format".</td>
+                            <td><span class="status-pill status-medium">MEDIUM</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="#" class="download-btn" onclick="window.print()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export Test Documentation
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

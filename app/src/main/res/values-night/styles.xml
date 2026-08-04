@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base Text Appearances with Dark Blue -->
+    <style name="TextAppearance.Pet.Title" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/text_dark_blue</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Pet.Subtitle" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_dark_blue</item>
+    </style>
+
+    <!-- Dark Blue EditText Style for Dark Mode -->
+    <style name="Widget.Pet.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/text_dark_blue</item>
+        <item name="hintTextColor">@color/text_dark_blue</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeWidth">2dp</item>
+    </style>
+
+    <!-- Modern EditText Style with Dark Blue Text -->
+    <style name="Widget.Pet.EditText.DarkBlue" parent="Widget.AppCompat.EditText">
+        <item name="android:textColor">@color/text_dark_blue</item>
+        <item name="android:textColorHint">@color/text_dark_blue</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:background">@drawable/field_animation_bg</item>
+    </style>
+
+    <!-- Card Style with Animation -->
+    <style name="Widget.Pet.CardView" parent="Widget.MaterialComponents.CardView">
+        <item name="cardElevation">8dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+    </style>
+
+    <!-- Button Styles -->
+    <style name="Widget.Pet.Button" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/primary_orange</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="Widget.Pet.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/primary_orange</item>
+        <item name="android:textColor">@color/primary_orange</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+</resources>

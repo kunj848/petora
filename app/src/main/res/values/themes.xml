@@ -1,0 +1,41 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.PetAdoption.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/bg_light</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/pet_logo_animated</item>
+        <item name="windowSplashScreenAnimationDuration">1200</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/bg_light</item>
+        <item name="postSplashScreenTheme">@style/Theme.PetAdoption</item>
+    </style>
+
+    <style name="Theme.PetAdoption" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary Colors -->
+        <item name="colorPrimary">@color/primary_orange</item>
+        <item name="colorPrimaryVariant">@color/primary_pink</item>
+        <item name="colorSecondary">@color/primary_orange</item>
+        <item name="colorSecondaryVariant">@color/primary_pink</item>
+
+        <!-- Background and Surface Colors - Light Mode -->
+        <item name="android:colorBackground">@color/bg_light</item>
+        <item name="colorBackground">@color/bg_light</item>
+        <item name="colorSurface">@android:color/white</item>
+        <item name="colorError">#B3261E</item>
+
+        <!-- Text Colors - Light Mode -->
+        <item name="colorOnBackground">@color/text_dark</item>
+        <item name="colorOnSurface">@color/text_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="colorOnError">@android:color/white</item>
+
+        <!-- Text Color Attributes -->
+        <item name="android:textColorPrimary">@color/text_dark</item>
+        <item name="android:textColorSecondary">@color/text_light</item>
+
+        <!-- Window -->
+        <item name="android:windowBackground">@color/bg_light</item>
+        <item name="android:statusBarColor">@color/primary_orange</item>
+
+    </style>
+
+</resources>

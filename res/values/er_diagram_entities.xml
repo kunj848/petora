@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PET SHELTER MANAGEMENT SYSTEM - ER DIAGRAM CONFIGURATION -->
+    <!-- Complete Entity-Relationship Structure -->
+
+    <!-- ============ PRIMARY ENTITIES ============ -->
+
+    <!-- ENTITY 1: Shelters -->
+    <item name="entity_shelters" type="id"/>
+    <string name="entity_shelters_name">Shelters</string>
+    <string name="entity_shelters_description">Shelter organizations managing pets and adoptions</string>
+    <string name="entity_shelters_primary_key">shelter_id (UUID)</string>
+
+    <string-array name="entity_shelters_attributes">
+        <item>shelter_id (PK) - UUID</item>
+        <item>email (UNIQUE) - String</item>
+        <item>password_hash - String (Encrypted)</item>
+        <item>shelter_name - String</item>
+        <item>phone - String</item>
+        <item>address - String</item>
+        <item>city - String</item>
+        <item>state - String</item>
+        <item>zipcode - String</item>
+        <item>license_number - String</item>
+        <item>license_expiry - Date</item>
+        <item>account_status - Enum (ACTIVE, INACTIVE, SUSPENDED)</item>
+        <item>email_verified - Boolean</item>
+        <item>verified_at - Timestamp</item>
+        <item>registration_date - Timestamp</item>
+        <item>last_login - Timestamp</item>
+        <item>failed_login_attempts - Number</item>
+        <item>account_locked_until - Timestamp</item>
+    </string-array>
+
+    <!-- ENTITY 2: Pets -->
+    <item name="entity_pets" type="id"/>
+    <string name="entity_pets_name">Pets</string>
+    <string name="entity_pets_description">Animals managed by shelters</string>
+    <string name="entity_pets_primary_key">pet_id (UUID)</string>
+    <string name="entity_pets_foreign_key">shelter_id (FK → Shelters)</string>
+
+    <string-array name="entity_pets_attributes">
+        <item>pet_id (PK) - UUID</item>
+        <item>shelter_id (FK) - UUID</item>
+        <item>name - String</item>
+        <item>breed - String</item>
+        <item>age - Number (years)</item>
+        <item>size - Enum (SMALL, MEDIUM, LARGE)</item>
+        <item>gender - Enum (MALE, FEMALE)</item>
+        <item>color - String</item>
+        <item>status - Enum (AVAILABLE, ADOPTED, ARCHIVED)</item>
+        <item>medical_status - String</item>
+        <item>images - Array (URLs)</item>
+        <item>description - String</item>
+        <item>created_at - Timestamp</item>
+        <item>updated_at - Timestamp</item>
+        <item>adopted_by - String (FK → Users)</item>
+        <item>adoption_date - Timestamp</item>
+    </string-array>
+
+    <!-- ENTITY 3: Users/Adopters -->
+    <item name="entity_users" type="id"/>
+    <string name="entity_users_name">Users (Adopters)</string>
+    <string name="entity_users_description">Adopters applying to adopt pets</string>
+    <string name="entity_users_primary_key">user_id (UUID)</string>
+
+    <string-array name="entity_users_attributes">
+        <item>user_id (PK) - UUID</item>
+        <item>user_type - Enum (ADMIN, ADOPTER)</item>
+        <item>name - String</item>
+        <item>email (UNIQUE) - String</item>
+        <item>phone - String</item>
+        <item>address - String</item>
+        <item>city - String</item>
+        <item>state - String</item>
+        <item>zipcode - String</item>
+        <item>fcm_token - String (Firebase)</item>
+        <item>fcm_token_updated_at - Timestamp</item>
+        <item>previous_adoptions - Array (pet_ids)</item>
+        <item>account_status - Enum (ACTIVE, INACTIVE, SUSPENDED)</item>
+        <item>registered_at - Timestamp</item>
+        <item>updated_at - Timestamp</item>
+        <item>last_login - Timestamp</item>
+    </string-array>
+
+    <!-- ENTITY 4: Adoption Requests -->
+    <item name="entity_adoption_requests" type="id"/>
+    <string name="entity_adoption_requests_name">Adoption Requests</string>
+    <string name="entity_adoption_requests_description">Requests from adopters to adopt pets</string>
+    <string name="entity_adoption_requests_primary_key">request_id (UUID)</string>
+    <string name="entity_adoption_requests_foreign_keys">pet_id (FK), user_id (FK), shelter_id (FK)</string>
+
+    <string-array name="entity_adoption_requests_attributes">
+        <item>request_id (PK) - UUID</item>
+        <item>pet_id (FK) - UUID (→ Pets)</item>
+        <item>user_id (FK) - UUID (→ Users)</item>
+        <item>shelter_id (FK) - UUID (→ Shelters)</item>
+        <item>status - Enum (PENDING, APPROVED, REJECTED)</item>
+        <item>submitted_date - Timestamp</item>
+        <item>reason_for_adoption - String</item>
+        <item>previous_pets_experience - String</item>
+        <item>reviewed_date - Timestamp</item>
+        <item>approval_date - Timestamp</item>
+        <item>rejection_date - Timestamp</item>
+        <item>rejection_reason - String</item>
+        <item>admin_feedback - String</item>
+        <item>admin_id - String (FK → Shelters)</item>
+        <item>notification_sent - Boolean</item>
+        <item>notification_sent_date - Timestamp</item>
+    </string-array>
+
+    <!-- ENTITY 5: Medical Records -->
+    <item name="entity_medical_records" type="id"/>
+    <string name="entity_medical_records_name">Medical Records</string>
+    <string name="entity_medical_records_description">Medical history of pets</string>
+    <string name="entity_medical_records_primary_key">record_id (UUID)</string>
+    <string name="entity_medical_records_foreign_key">pet_id (FK → Pets)</string>
+
+    <string-array name="entity_medical_records_attributes">
+        <item>record_id (PK) - UUID</item>
+        <item>pet_id (FK) - UUID (→ Pets)</item>
+        <item>visit_date - Date</item>
+        <item>visit_time - Timestamp</item>
+        <item>veterinarian - String</item>
+        <item>clinic - String</item>
+        <item>diagnosis - String</item>
+        <item>treatment - String</item>
+        <item>medications - Array</item>
+        <item>notes - String</item>
+        <item>next_follow_up - Date</item>
+        <item>cost - Number</item>
+        <item>invoice_url - String</item>
+        <item>document_url - String</item>
+        <item>created_at - Timestamp</item>
+        <item>updated_at - Timestamp</item>
+    </string-array>
+
+    <!-- ENTITY 6: Verification Codes -->
+    <item name="entity_verification_codes" type="id"/>
+    <string name="entity_verification_codes_name">Verification Codes</string>
+    <string name="entity_verification_codes_description">Email verification codes for registration</string>
+    <string name="entity_verification_codes_primary_key">code_id (UUID)</string>
+
+    <string-array name="entity_verification_codes_attributes">
+        <item>code_id (PK) - UUID</item>
+        <item>email - String (FK reference)</item>
+        <item>verification_code - String</item>
+        <item>code_type - Enum (EMAIL_VERIFICATION, PASSWORD_RESET)</item>
+        <item>created_at - Timestamp</item>
+        <item>expires_at - Timestamp (10 minutes)</item>
+        <item>used - Boolean</item>
+        <item>used_at - Timestamp</item>
+        <item>verification_attempts - Number</item>
+    </string-array>
+
+    <!-- ENTITY 7: Session Tokens -->
+    <item name="entity_session_tokens" type="id"/>
+    <string name="entity_session_tokens_name">Session Tokens</string>
+    <string name="entity_session_tokens_description">Active session tokens after login</string>
+    <string name="entity_session_tokens_primary_key">token_id (UUID)</string>
+    <string name="entity_session_tokens_foreign_key">shelter_id (FK → Shelters)</string>
+
+    <string-array name="entity_session_tokens_attributes">
+        <item>token_id (PK) - UUID</item>
+        <item>shelter_id (FK) - UUID (→ Shelters)</item>
+        <item>session_token - String (Encrypted JWT)</item>
+        <item>created_at - Timestamp</item>
+        <item>expires_at - Timestamp (24 hours)</item>
+        <item>ip_address - String</item>
+        <item>device_info - String</item>
+        <item>is_active - Boolean</item>
+        <item>logged_out_at - Timestamp</item>
+    </string-array>
+
+    <!-- ENTITY 8: Audit Logs -->
+    <item name="entity_audit_logs" type="id"/>
+    <string name="entity_audit_logs_name">Audit Logs</string>
+    <string name="entity_audit_logs_description">System activity logs for security</string>
+    <string name="entity_audit_logs_primary_key">log_id (UUID)</string>
+
+    <string-array name="entity_audit_logs_attributes">
+        <item>log_id (PK) - UUID</item>
+        <item>shelter_id (FK) - UUID (→ Shelters, nullable)</item>
+        <item>action - Enum (REGISTRATION, LOGIN, LOGOUT, ADD_PET, VERIFY_EMAIL)</item>
+        <item>action_status - Enum (SUCCESS, FAILED, PENDING)</item>
+        <item>timestamp - Timestamp</item>
+        <item>ip_address - String</item>
+        <item>user_agent - String</item>
+        <item>details - String</item>
+        <item>error_message - String</item>
+    </string-array>
+
+    <!-- ============ RELATIONSHIPS ============ -->
+
+    <string-array name="relationships_list">
+        <item>Shelters (1) ──→ (M) Pets</item>
+        <item>Shelters (1) ──→ (M) Adoption Requests</item>
+        <item>Shelters (1) ──→ (M) Session Tokens</item>
+        <item>Shelters (1) ──→ (M) Audit Logs</item>
+        <item>Pets (1) ──→ (M) Adoption Requests</item>
+        <item>Pets (1) ──→ (M) Medical Records</item>
+        <item>Users (1) ──→ (M) Adoption Requests</item>
+        <item>Users (1) ──→ (M) Previous Adoptions (M2M)</item>
+    </string-array>
+
+    <!-- ============ RELATIONSHIP DETAILS ============ -->
+
+    <!-- Relationship 1: Shelters → Pets (One to Many) -->
+    <string name="rel_shelters_pets_name">Shelters to Pets</string>
+    <string name="rel_shelters_pets_type">One-to-Many (1:M)</string>
+    <string name="rel_shelters_pets_cardinality">One shelter can have many pets</string>
+    <string name="rel_shelters_pets_fk">Pets.shelter_id → Shelters.shelter_id</string>
+    <string name="rel_shelters_pets_cascade">ON DELETE SET NULL</string>
+
+    <!-- Relationship 2: Shelters → Adoption Requests (One to Many) -->
+    <string name="rel_shelters_adoptions_name">Shelters to Adoption Requests</string>
+    <string name="rel_shelters_adoptions_type">One-to-Many (1:M)</string>
+    <string name="rel_shelters_adoptions_cardinality">One shelter can have many adoption requests</string>
+    <string name="rel_shelters_adoptions_fk">Adoption_Requests.shelter_id → Shelters.shelter_id</string>
+
+    <!-- Relationship 3: Pets → Adoption Requests (One to Many) -->
+    <string name="rel_pets_adoptions_name">Pets to Adoption Requests</string>
+    <string name="rel_pets_adoptions_type">One-to-Many (1:M)</string>
+    <string name="rel_pets_adoptions_cardinality">One pet can have many adoption requests</string>
+    <string name="rel_pets_adoptions_fk">Adoption_Requests.pet_id → Pets.pet_id</string>
+
+    <!-- Relationship 4: Pets → Medical Records (One to Many) -->
+    <string name="rel_pets_medical_name">Pets to Medical Records</string>
+    <string name="rel_pets_medical_type">One-to-Many (1:M)</string>
+    <string name="rel_pets_medical_cardinality">One pet can have many medical records</string>
+    <string name="rel_pets_medical_fk">Medical_Records.pet_id → Pets.pet_id</string>
+
+    <!-- Relationship 5: Users → Adoption Requests (One to Many) -->
+    <string name="rel_users_adoptions_name">Users to Adoption Requests</string>
+    <string name="rel_users_adoptions_type">One-to-Many (1:M)</string>
+    <string name="rel_users_adoptions_cardinality">One user can have many adoption requests</string>
+    <string name="rel_users_adoptions_fk">Adoption_Requests.user_id → Users.user_id</string>
+
+    <!-- Relationship 6: Pets → Users (Adoption) -->
+    <string name="rel_pets_users_adoption_name">Pets to Users (Adoption)</string>
+    <string name="rel_pets_users_adoption_type">One-to-One (1:1)</string>
+    <string name="rel_pets_users_adoption_cardinality">One pet adopted by one user</string>
+    <string name="rel_pets_users_adoption_fk">Pets.adopted_by → Users.user_id</string>
+
+    <!-- Relationship 7: Shelters → Session Tokens (One to Many) -->
+    <string name="rel_shelters_tokens_name">Shelters to Session Tokens</string>
+    <string name="rel_shelters_tokens_type">One-to-Many (1:M)</string>
+    <string name="rel_shelters_tokens_cardinality">One shelter can have many active sessions</string>
+    <string name="rel_shelters_tokens_fk">Session_Tokens.shelter_id → Shelters.shelter_id</string>
+
+    <!-- Relationship 8: Shelters → Audit Logs (One to Many) -->
+    <string name="rel_shelters_logs_name">Shelters to Audit Logs</string>
+    <string name="rel_shelters_logs_type">One-to-Many (1:M)</string>
+    <string name="rel_shelters_logs_cardinality">One shelter generates many audit logs</string>
+    <string name="rel_shelters_logs_fk">Audit_Logs.shelter_id → Shelters.shelter_id (nullable)</string>
+
+    <!-- ============ ER DIAGRAM SUMMARY ============ -->
+
+    <integer name="total_entities">8</integer>
+    <integer name="total_relationships">8</integer>
+    <integer name="one_to_many_relationships">6</integer>
+    <integer name="one_to_one_relationships">1</integer>
+    <integer name="many_to_many_relationships">1</integer>
+    <integer name="total_attributes">150+</integer>
+
+    <string-array name="all_entities">
+        <item>Shelters (Primary Entity)</item>
+        <item>Pets (Primary Entity)</item>
+        <item>Users (Primary Entity)</item>
+        <item>Adoption Requests (Junction Entity)</item>
+        <item>Medical Records (Detail Entity)</item>
+        <item>Verification Codes (Temporary Entity)</item>
+        <item>Session Tokens (Temporary Entity)</item>
+        <item>Audit Logs (Log Entity)</item>
+    </string-array>
+
+</resources>
+

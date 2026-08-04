@@ -1,0 +1,177 @@
+<mxfile host="draw.io" modified="2026-03-26" agent="5.0">
+  <diagram name="User DFD Level 1 - Complete Adopter Operations" id="user-dfd-l1">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="DFD LEVEL 1: ADOPTER (CLIENT) OPERATIONS &amp; WORKFLOW" style="text;html=1;fontSize=16;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="1000" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Main Entry -->
+        <mxCell id="start" value="User Installs &amp; Opens App" style="ellipse;fillColor=#4CAF50;fontColor=#fff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="90" width="300" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Section 1: Authentication -->
+        <mxCell id="auth-header" value="PROCESS 1: AUTHENTICATION (Registration/Login)" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#2196F3;align=center;fontColor=#fff;" vertex="1" parent="1">
+          <mxGeometry x="100" y="180" width="1000" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="auth-choice" value="Choose: Register | Login" style="rhombus;fillColor=#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="425" y="230" width="350" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="start" target="auth-choice">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Register Path -->
+        <mxCell id="register" value="REGISTRATION FLOW:&#10;• Fill Email, Password&#10;• Fill Name, Phone, Address&#10;• Select Role: CLIENT&#10;• Verify Email" style="rounded=1;fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="120" y="370" width="250" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Login Path -->
+        <mxCell id="login" value="LOGIN FLOW:&#10;• Enter Email&#10;• Enter Password&#10;• Firebase Authentication&#10;• Load Dashboard" style="rounded=1;fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="515" y="370" width="250" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Logout Path -->
+        <mxCell id="logout" value="LOGOUT:&#10;• Clear Session&#10;• Remove FCM Token&#10;• Return to Login" style="rounded=1;fillColor=#F44336;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="910" y="370" width="250" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a2" value="REGISTER" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="auth-choice" target="register">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a3" value="LOGIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="auth-choice" target="login">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a4" value="LOGOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;" edge="1" parent="1" source="auth-choice" target="logout">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Section 2: Pet Discovery -->
+        <mxCell id="discover-header" value="PROCESS 2: PET DISCOVERY &amp; SEARCH" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#2196F3;align=center;fontColor=#fff;" vertex="1" parent="1">
+          <mxGeometry x="100" y="520" width="1000" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dashboard" value="ADOPTER DASHBOARD" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="580" width="300" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="discover-menu" value="Menu Options:&#10;• Browse All Pets&#10;• Search Pets&#10;• View Favorites&#10;• Track Requests&#10;• View Profile" style="rounded=1;fillColor:#FF9800;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="670" width="300" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="dashboard" target="discover-menu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Browse Process -->
+        <mxCell id="browse" value="BROWSE PETS:&#10;• View Pet List (Grid)&#10;• Pet Images, Name, Breed&#10;• Age, Medical Status&#10;• Scroll/Pagination&#10;• Add to Favorites (⭐)" style="rounded=1;fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="120" y="830" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Search Process -->
+        <mxCell id="search" value="SEARCH PETS:&#10;• Enter Search Keywords&#10;• Apply Filters:&#10;  - Breed&#10;  - Size, Age&#10;  - Medical Status&#10;• View Results&#10;• Sort Options" style="rounded=1;fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="830" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Favorites -->
+        <mxCell id="favorites" value="VIEW FAVORITES:&#10;• Saved Pets List&#10;• Quick Access&#10;• Save/Unsave&#10;• Sort by Date&#10;• Send Reminder" style="rounded=1;fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="860" y="830" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="discover-menu" target="browse">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="discover-menu" target="search">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="discover-menu" target="favorites">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Section 3: Pet Details -->
+        <mxCell id="details-header" value="PROCESS 3: VIEW PET DETAILS &amp; SUBMIT REQUEST" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#2196F3;align=center;fontColor=#fff;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1010" width="1000" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="select-pet" value="TAP PET CARD" style="ellipse;fillColor:#FF9800;fontColor=#fff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1070" width="300" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pet-detail" value="PET DETAIL SCREEN:&#10;• Full Images (Gallery)&#10;• Name, Breed, Age, Gender&#10;• Size, Color, Microchip&#10;• Medical Status&#10;• Vaccination History&#10;• Behavioral Info&#10;• Shelter Contact" style="rounded=1;fillColor=#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1170" width="300" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="select-pet" target="pet-detail">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Request Form -->
+        <mxCell id="request-form" value="ADOPTION REQUEST FORM:&#10;• Pre-filled User Data:&#10;  - Name, Email, Phone, Address&#10;• Pet Info (read-only)&#10;• Consent Checkboxes:&#10;  ✓ Lifelong Care Commitment&#10;  ✓ Accept Shelter Visits&#10;  ✓ Agree to Terms&#10;• Optional: Add Comments" style="rounded=1;fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1350" width="300" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="pet-detail" target="request-form">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Section 4: Request Tracking -->
+        <mxCell id="tracking-header" value="PROCESS 4: TRACK ADOPTION REQUEST STATUS" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#2196F3;align=center;fontColor=#fff;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1550" width="1000" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="submit-request" value="SUBMIT REQUEST" style="rounded=1;fillColor=#4CAF50;fontColor=#fff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1610" width="300" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="request-form" target="submit-request">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Request Status -->
+        <mxCell id="request-status" value="MY REQUESTS DASHBOARD:&#10;• Request List:&#10;  - Pet Name&#10;  - Request Date&#10;  - Current Status&#10;  - Days Waiting" style="rounded=1;fillColor:#2196F3;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1710" width="300" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="submit-request" target="request-status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Status Options -->
+        <mxCell id="status-pending" value="🟡 PENDING&#10;(Waiting for&#10;Shelter Review)" style="rounded=1;fillColor:#FFC107;fontColor=#000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="120" y="1880" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="status-approved" value="✅ APPROVED&#10;(Congratulations!&#10;Schedule Pickup)" style="rounded=1;fillColor=#4CAF50;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1880" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="status-rejected" value="❌ REJECTED&#10;(View Feedback&#10;Try Other Pets)" style="rounded=1;fillColor=#F44336;fontColor=#fff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="1880" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="request-status" target="status-pending">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="request-status" target="status-approved">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="request-status" target="status-rejected">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

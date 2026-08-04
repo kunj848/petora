@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ====== ULTRA-PREMIUM TEXT STYLES ====== -->
+
+    <!-- DISPLAY STYLES (Large Headlines) -->
+    <style name="TextDisplayLarge">
+        <item name="android:textSize">@dimen/text_5xl</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineSpacingExtra">@dimen/spacing_md</item>
+    </style>
+
+    <style name="TextDisplayMedium">
+        <item name="android:textSize">@dimen/text_4xl</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineSpacingExtra">@dimen/spacing_sm</item>
+    </style>
+
+    <style name="TextDisplaySmall">
+        <item name="android:textSize">@dimen/text_3xl</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- HEADING STYLES -->
+    <style name="TextHeadlineLarge">
+        <item name="android:textSize">@dimen/text_2xl</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextHeadlineMedium">
+        <item name="android:textSize">@dimen/text_xl</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextHeadlineSmall">
+        <item name="android:textSize">@dimen/text_lg</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- TITLE STYLES -->
+    <style name="TextTitleLarge">
+        <item name="android:textSize">@dimen/text_xl</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.015</item>
+    </style>
+
+    <style name="TextTitleMedium">
+        <item name="android:textSize">@dimen/text_lg</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextTitleSmall">
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- BODY STYLES -->
+    <style name="TextBodyLarge">
+        <item name="android:textSize">@dimen/text_lg</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+
+    <style name="TextBodyMedium">
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textColor">@color/premium_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+
+    <style name="TextBodySmall">
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:textColor">@color/premium_text_tertiary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">1.5sp</item>
+    </style>
+
+    <!-- LABEL STYLES -->
+    <style name="TextLabelLarge">
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textColor">@color/premium_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.005</item>
+    </style>
+
+    <style name="TextLabelMedium">
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:textColor">@color/premium_text_secondary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.005</item>
+    </style>
+
+    <style name="TextLabelSmall">
+        <item name="android:textSize">@dimen/text_xs</item>
+        <item name="android:textColor">@color/premium_text_tertiary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.012</item>
+    </style>
+
+    <!-- SPECIAL STYLES -->
+    <style name="TextPremiumBrand">
+        <item name="android:textSize">@dimen/text_2xl</item>
+        <item name="android:textColor">@color/premium_primary</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.025</item>
+    </style>
+
+    <style name="TextAccent">
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textColor">@color/premium_accent_yellow</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextError">
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:textColor">@color/premium_status_error</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextSuccess">
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:textColor">@color/premium_status_success</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+</resources>
+

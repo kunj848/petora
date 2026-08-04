@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/shelter_navigation"
+    app:startDestination="@id/shelterHomeFragment">
+
+    <fragment
+        android:id="@+id/shelterHomeFragment"
+        android:name="com.example.pet.fragments.ClientHomeFragment"
+        android:label="Shelter Home"
+        tools:layout="@layout/fragment_client_home" />
+
+    <fragment
+        android:id="@+id/shelterAddPetFragment"
+        android:name="com.example.pet.fragments.ShelterAddPetFragment"
+        android:label="Add Pet"
+        tools:layout="@layout/fragment_shelter_add_pet" />
+
+    <fragment
+        android:id="@+id/shelterAdoptionsFragment"
+        android:name="com.example.pet.fragments.ClientAdoptionFragment"
+        android:label="Adoptions"
+        tools:layout="@layout/fragment_client_adoption" />
+
+    <fragment
+        android:id="@+id/shelterProfileFragment"
+        android:name="com.example.pet.fragments.ClientProfileFragment"
+        android:label="Shelter Profile"
+        tools:layout="@layout/fragment_client_profile" />
+
+</navigation>

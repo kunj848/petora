@@ -1,0 +1,25 @@
+graph TD
+    subgraph Client Application Android
+        UI[User Interface - Activities/Fragments]
+        VM[ViewModel / Logic]
+        Repo[Repository / Data Gateway]
+        UI --> VM
+        VM --> Repo
+    end
+
+    subgraph Firebase Backend
+        Auth[Firebase Authentication]
+        FS[(Firestore Database)]
+        Storage[Firebase Storage]
+    end
+
+    subgraph Machine Learning Pipeline
+        API[ML Backend API / Service]
+        MobileNet[MobileNetV2 Model]
+        API --> MobileNet
+    end
+
+    Repo -->|Auth Req| Auth
+    Repo -->|CRUD Operations| FS
+    Repo -->|Upload Images| Storage
+    Repo -->|Predict Breed| API

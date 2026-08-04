@@ -1,0 +1,72 @@
+<mxfile host="draw.io" modified="2026-03-26" agent="5.0" version="20.3.0">
+  <diagram name="DFD Level 0 - Context Diagram" id="context-diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- System Boundary -->
+        <mxCell id="system-boundary" value="SYSTEM BOUNDARY" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=3;fillColor=#E8F5E9;" vertex="1" parent="1">
+          <mxGeometry x="100" y="150" width="800" height="500" as="geometry" />
+        </mxCell>
+
+        <!-- Main System Process -->
+        <mxCell id="main-process" value="Pet Adoption &amp;&#10;Management System" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#4CAF50;fontColor=#fff;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="250" width="300" height="300" as="geometry" />
+        </mxCell>
+
+        <!-- External Entities -->
+        <!-- Adopter -->
+        <mxCell id="entity-adopter" value="ADOPTER&#10;(External)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2196F3;fontColor=#fff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="200" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Shelter Admin -->
+        <mxCell id="entity-shelter" value="SHELTER&#10;ADMIN&#10;(External)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9800;fontColor=#fff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="450" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Firebase -->
+        <mxCell id="entity-firebase" value="FIREBASE&#10;CLOUD&#10;(External)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9C27B0;fontColor=#fff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="300" width="100" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Data Flows -->
+        <!-- Adopter to System -->
+        <mxCell id="flow1" value="Pet Search, Requests, Status Tracking" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;fontSize=10;" edge="1" parent="1" source="entity-adopter" target="main-process">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Shelter to System -->
+        <mxCell id="flow2" value="Pet Listings, Request Approvals, Updates" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;fontSize=10;" edge="1" parent="1" source="entity-shelter" target="main-process">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- System to Firebase -->
+        <mxCell id="flow3" value="Sync Data, Notifications, Storage" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;fontSize=10;" edge="1" parent="1" source="main-process" target="entity-firebase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Firebase to System -->
+        <mxCell id="flow4" value="Data, Auth Tokens, Notifications" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;fontSize=10;" edge="1" parent="1" source="entity-firebase" target="main-process">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- System to Adopter -->
+        <mxCell id="flow5" value="Results, Status Updates" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;fontSize=10;" edge="1" parent="1" source="main-process" target="entity-adopter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- System to Shelter -->
+        <mxCell id="flow6" value="Requests, Feedback" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;fontSize=10;" edge="1" parent="1" source="main-process" target="entity-shelter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Title -->
+        <mxCell id="title" value="DFD LEVEL 0: CONTEXT DIAGRAM" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="800" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

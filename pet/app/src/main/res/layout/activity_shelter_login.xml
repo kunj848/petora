@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/premium_bg_light"
+    tools:context=".ShelterLoginActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Back Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/shelterBackBtn"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="←"
+                android:textSize="24sp"
+                android:padding="8dp"
+                android:layout_margin="@dimen/spacing_md"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:strokeColor="@color/premium_border_light"
+                app:iconTint="@color/premium_text_primary" />
+
+            <!-- Lottie Animation -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/shelterLottie"
+                android:layout_width="260dp"
+                android:layout_height="260dp"
+                app:lottie_rawRes="@raw/add_pet_animation"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="24dp" />
+
+            <!-- Shelter Login Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/shelterLoginCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/spacing_lg"
+                android:layout_marginBottom="@dimen/spacing_3xl"
+                app:cardCornerRadius="@dimen/radius_xxl"
+                app:cardElevation="@dimen/elevation_lg"
+                app:strokeWidth="@dimen/stroke_light"
+                app:strokeColor="@color/premium_glass_border"
+                app:cardBackgroundColor="@color/premium_surface_light"
+                app:layout_constraintTop_toBottomOf="@id/shelterLottie"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginTop="-20dp"
+                android:stateListAnimator="@animator/card_elevation_premium">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="32dp">
+
+                    <!-- Header Title -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/shelter_login_title"
+                        style="@style/TextHeadlineLarge"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginBottom="@dimen/spacing_md"
+                        android:textColor="@color/premium_text_primary" />
+
+                    <!-- Header Subtitle -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/shelter_login_subtitle"
+                        style="@style/TextBodyMedium"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginBottom="@dimen/spacing_xl"
+                        android:textColor="@color/premium_text_secondary" />
+
+                    <!-- Email Input -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/TextInputPremium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/email_hint"
+                        app:startIconDrawable="@drawable/ic_email"
+                        app:startIconContentDescription="@string/email_hint"
+                        android:layout_marginBottom="@dimen/spacing_md">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/shelterEmail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textEmailAddress"
+                            android:paddingVertical="@dimen/spacing_lg"
+                            android:importantForAutofill="yes" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Password Input -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/TextInputPremium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/password_hint"
+                        app:startIconDrawable="@drawable/ic_info"
+                        app:startIconContentDescription="@string/password_hint"
+                        app:passwordToggleEnabled="true"
+                        android:layout_marginBottom="@dimen/spacing_lg">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/shelterPassword"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPassword"
+                            android:paddingVertical="@dimen/spacing_lg"
+                            android:importantForAutofill="yes" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Info Text -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/shelter_login_info"
+                        style="@style/TextBodySmall"
+                        android:textColor="@color/premium_text_tertiary"
+                        android:layout_marginBottom="@dimen/spacing_lg"
+                        android:gravity="center" />
+
+                    <!-- Login Button with Progress -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/btn_height_lg"
+                        android:layout_marginTop="@dimen/spacing_xxl">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/shelterLoginBtn"
+                            style="@style/ButtonPremiumPrimary"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:text="@string/shelter_login_button"
+                            android:textColor="@color/white" />
+
+                        <ProgressBar
+                            android:id="@+id/shelterProgressBar"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:visibility="gone"
+                            android:indeterminate="true" />
+                    </FrameLayout>
+
+                    <!-- Help Text -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/spacing_xxl"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/shelter_help_text"
+                            style="@style/TextBodySmall"
+                            android:textColor="@color/premium_text_secondary" />
+                    </LinearLayout>
+
+                    <!-- Security Info -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_lg"
+                        android:padding="@dimen/spacing_md"
+                        android:background="@drawable/bg_rounded_container"
+                        android:backgroundTint="@color/premium_surface_elevated"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_info"
+                            android:contentDescription="@string/security_info"
+                            android:tint="@color/accent_green"
+                            android:layout_marginEnd="@dimen/spacing_md" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/shelter_security_notice"
+                            style="@style/TextBodySmall"
+                            android:textColor="@color/premium_text_secondary" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

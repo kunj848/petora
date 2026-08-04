@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base Pet Style -->
+    <style name="Widget.Pet" parent="" />
+
+    <!-- ============================================
+         PREMIUM TEXT STYLES
+         ============================================ -->
+
+    <style name="TextAppearance.Pet.Display" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.015</item>
+    </style>
+
+    <style name="TextAppearance.Pet.Title" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.010</item>
+    </style>
+
+    <style name="TextAppearance.Pet.Subtitle" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.005</item>
+    </style>
+
+    <style name="TextAppearance.Pet.Subtitle1" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Pet.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingMultiplier">1.5</item>
+    </style>
+
+    <style name="TextAppearance.Pet.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- ============================================
+         PREMIUM INPUT FIELD STYLES
+         ============================================ -->
+
+    <!-- Outlined TextInputLayout - Premium -->
+    <style name="Widget.Pet.TextInputLayout.Premium" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/input_stroke_color</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="boxStrokeErrorColor">@color/error</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxBackgroundColor">@color/white</item>
+        <item name="hintTextColor">@color/input_hint_color</item>
+        <item name="endIconTint">@color/accent_green</item>
+        <item name="cursorColor">@color/accent_green</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <!-- Filled TextInputLayout -->
+    <style name="Widget.Pet.TextInputLayout.Filled" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
+        <item name="boxStrokeColor">@color/input_stroke_color</item>
+        <item name="boxBackgroundColor">@color/gray_50</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="cursorColor">@color/accent_green</item>
+    </style>
+
+    <!-- Modern EditText Style -->
+    <style name="Widget.Pet.EditText.DarkBlue" parent="Widget.AppCompat.EditText">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:background">@drawable/field_animation_bg</item>
+    </style>
+
+    <!-- ============================================
+         PREMIUM CARD STYLES
+         ============================================ -->
+
+    <!-- Main CardView Style -->
+    <style name="Widget.Pet.CardView.Premium" parent="Widget.MaterialComponents.CardView">
+        <item name="cardElevation">8dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="strokeColor">@color/border_light</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="contentPadding">0dp</item>
+        <item name="rippleColor">@color/ripple_color</item>
+    </style>
+
+    <!-- Elevated Card -->
+    <style name="Widget.Pet.CardView.Elevated" parent="Widget.Pet.CardView.Premium">
+        <item name="cardElevation">12dp</item>
+    </style>
+
+    <!-- Flat Card (Minimal) -->
+    <style name="Widget.Pet.CardView.Flat" parent="Widget.Pet.CardView.Premium">
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/border_light</item>
+    </style>
+
+    <!-- ============================================
+         PREMIUM BUTTON STYLES
+         ============================================ -->
+
+    <!-- Primary Button (Green with shadow) -->
+    <style name="Widget.Pet.Button.Premium" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="backgroundTint">@color/accent_green</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="elevation">4dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.010</item>
+        <item name="iconTint">@color/white</item>
+    </style>
+
+    <!-- Secondary Button (Blue outline) -->
+    <style name="Widget.Pet.Button.Secondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="strokeColor">@color/accent_blue</item>
+        <item name="android:textColor">@color/accent_blue</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="iconTint">@color/accent_blue</item>
+    </style>
+
+    <!-- Tertiary Button (Yellow/Accent) -->
+    <style name="Widget.Pet.Button.Tertiary" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="backgroundTint">@color/accent_yellow</item>
+        <item name="android:textColor">@color/gray_900</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="elevation">4dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="iconTint">@color/gray_900</item>
+    </style>
+
+    <!-- Text Button (No background) -->
+    <style name="Widget.Pet.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textColor">@color/accent_green</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="rippleColor">@color/ripple_color</item>
+    </style>
+
+    <!-- Small Button -->
+    <style name="Widget.Pet.Button.Small" parent="Widget.Pet.Button.Premium">
+        <item name="android:layout_height">40dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Large Button (Full width) -->
+    <style name="Widget.Pet.Button.Large" parent="Widget.Pet.Button.Premium">
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Fab Button -->
+    <style name="Widget.Pet.Button.Fab" parent="Widget.MaterialComponents.FloatingActionButton">
+        <item name="backgroundTint">@color/accent_green</item>
+        <item name="tint">@color/white</item>
+        <item name="elevation">8dp</item>
+    </style>
+
+    <!-- ============================================
+         PREMIUM DIVIDER & SPACER
+         ============================================ -->
+
+    <style name="Widget.Pet.Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/border_light</item>
+        <item name="android:layout_margin">16dp</item>
+    </style>
+
+    <!-- ============================================
+         PET DETAILS INFORMATION STYLES
+         ============================================ -->
+
+    <style name="InfoRowStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="InfoLabelStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="InfoValueStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1.5</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">end</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- ============================================
+         SECTION HEADER STYLES
+         ============================================ -->
+
+    <style name="SectionHeaderStyle">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_margin">16dp</item>
+        <item name="android:fontFamily" tools:ignore="SpUsage">sans-serif-medium</item>
+    </style>
+
+    <!-- ============================================
+         CHIP STYLES (Tags)
+         ============================================ -->
+
+    <style name="Widget.Pet.Chip" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="chipBackgroundColor">@color/accent_green</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="android:layout_margin">4dp</item>
+    </style>
+
+    <style name="Widget.Pet.Chip.Outline" parent="Widget.MaterialComponents.Chip.Filter">
+        <item name="chipStrokeColor">@color/accent_green</item>
+        <item name="android:textColor">@color/accent_green</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="chipMinHeight">36dp</item>
+    </style>
+
+</resources>

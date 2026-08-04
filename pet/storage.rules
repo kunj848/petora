@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /pet_images/{allPaths=**} {
+      // Allow read and write for development
+      allow read, write: if true;
+    }
+  }
+}

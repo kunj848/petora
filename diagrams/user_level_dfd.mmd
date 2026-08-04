@@ -1,0 +1,17 @@
+graph TD
+    U[User] -->|Credentials| 10(Authenticate User)
+    10 -->|Valid Token| U
+    U -->|Uploads Pet Image| 20(Scan Pet)
+    20 -->|Image| ML[ML Model]
+    ML -->|Breed| 20
+    20 -->|Display Breed| U
+    U -->|View Nutrition| 30(Get Nutrition Plan)
+    30 -->|Query DB| DB[(Firestore)]
+    DB -->|Plan Details| 30
+    30 -->|Show Plan| U
+    U -->|Browse Pets| 40(View Shelter Pets)
+    40 -->|Request Pets| DB
+    DB -->|Available Pets| 40
+    40 -->|Pet List| U
+    U -->|Apply Adoption| 50(Submit Adoption)
+    50 -->|Save Request| DB

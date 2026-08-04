@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- External Entities Configuration for Shelter DFD Level 1 -->
+
+    <!-- E1: Shelter Admin Entity -->
+    <item name="entity_admin" type="id"/>
+    <string name="entity_admin_name">Shelter Admin</string>
+    <string name="entity_admin_id">E1</string>
+    <string name="entity_admin_type">External Entity</string>
+    <string name="entity_admin_description">Primary system user who manages all shelter operations</string>
+    <string name="entity_admin_role">System Administrator</string>
+    <string name="entity_admin_color">#4CAF50</string>
+
+    <!-- Data Input from Admin -->
+    <string-array name="entity_admin_inputs">
+        <item>Login credentials (username, password)</item>
+        <item>Pet management commands (Add, Edit, Delete)</item>
+        <item>Pet form data (name, breed, age, size, color, gender, medical status, images)</item>
+        <item>Adoption review commands</item>
+        <item>Approval/Rejection decisions with feedback</item>
+    </string-array>
+
+    <!-- Data Output to Admin -->
+    <string-array name="entity_admin_outputs">
+        <item>Dashboard menu</item>
+        <item>Pet details and lists</item>
+        <item>Adoption request details</item>
+        <item>Medical records and history</item>
+        <item>System statistics and analytics</item>
+        <item>Confirmation messages</item>
+    </string-array>
+
+    <!-- Processes Accessed by Admin -->
+    <string-array name="entity_admin_processes">
+        <item>P0 - Authentication</item>
+        <item>P1 - Manage Pets</item>
+        <item>P2 - Review Adoptions</item>
+        <item>P4 - Medical Records</item>
+        <item>P5 - Statistics</item>
+    </string-array>
+
+    <!-- E2: Adopter Entity -->
+    <item name="entity_adopter" type="id"/>
+    <string name="entity_adopter_name">Adopter</string>
+    <string name="entity_adopter_id">E2</string>
+    <string name="entity_adopter_type">External Entity</string>
+    <string name="entity_adopter_description">End user who submits adoption requests and receives notifications</string>
+    <string name="entity_adopter_role">Adoption Request Submitter</string>
+    <string name="entity_adopter_color">#2196F3</string>
+
+    <!-- Data Input from Adopter -->
+    <string-array name="entity_adopter_inputs">
+        <item>Adoption request submission</item>
+        <item>Personal information (name, email, phone, address)</item>
+        <item>Pet selection</item>
+        <item>Reason for adoption</item>
+    </string-array>
+
+    <!-- Data Output to Adopter -->
+    <string-array name="entity_adopter_outputs">
+        <item>Adoption approval notification</item>
+        <item>Adoption rejection notification</item>
+        <item>Request status updates</item>
+    </string-array>
+
+    <!-- Processes Accessed by Adopter -->
+    <string-array name="entity_adopter_processes">
+        <item>P2 - Review Adoptions (Indirect)</item>
+        <item>P3 - Send Notifications</item>
+    </string-array>
+
+    <!-- E3: Firebase Cloud Messaging Service -->
+    <item name="entity_fcm" type="id"/>
+    <string name="entity_fcm_name">Firebase Cloud Messaging</string>
+    <string name="entity_fcm_id">E3</string>
+    <string name="entity_fcm_type">External Service</string>
+    <string name="entity_fcm_description">Push notification delivery service for adoption decisions</string>
+    <string name="entity_fcm_role">Notification Provider</string>
+    <string name="entity_fcm_color">#FF9800</string>
+
+    <!-- FCM Configuration -->
+    <string name="entity_fcm_endpoint">https://fcm.googleapis.com/fcm/send</string>
+    <string name="entity_fcm_protocol">HTTP/REST</string>
+    <string name="entity_fcm_auth">Firebase Server Key</string>
+
+    <!-- Data Input to FCM -->
+    <string-array name="entity_fcm_inputs">
+        <item>FCM Token (device identifier)</item>
+        <item>Notification payload (title, message, data)</item>
+        <item>Priority level</item>
+    </string-array>
+
+    <!-- Data Output from FCM -->
+    <string-array name="entity_fcm_outputs">
+        <item>Delivery confirmation</item>
+        <item>Delivery status (Success/Failure)</item>
+        <item>Message ID</item>
+        <item>Error codes (if applicable)</item>
+    </string-array>
+
+    <!-- Processes Accessed by FCM -->
+    <string-array name="entity_fcm_processes">
+        <item>P3 - Send Notifications</item>
+    </string-array>
+
+    <!-- Entity Count Summary -->
+    <integer name="total_entities">3</integer>
+    <integer name="external_entities">3</integer>
+    <integer name="internal_entities">0</integer>
+
+</resources>
+
